@@ -1,6 +1,8 @@
+// frontend/src/components/InstrumentList.jsx
 import InstrumentCard from "./InstrumentCard.jsx";
 
-export default function InstrumentList({ instrumente }) {
+// Primește lista și funcțiile și le transmite fiecărui card
+export default function InstrumentList({ instrumente, onToggle, onDelete, onAddToCart }) {
   if (instrumente.length === 0) {
     return <p className="empty">Nu există niciun instrument în catalog.</p>;
   }
@@ -8,7 +10,13 @@ export default function InstrumentList({ instrumente }) {
   return (
     <ul className="instrument-list">
       {instrumente.map((instrument) => (
-        <InstrumentCard key={instrument.id} instrument={instrument} />
+        <InstrumentCard
+          key={instrument.id}
+          instrument={instrument}
+          onToggle={onToggle}
+          onDelete={onDelete}
+          onAddToCart={onAddToCart}
+        />
       ))}
     </ul>
   );
