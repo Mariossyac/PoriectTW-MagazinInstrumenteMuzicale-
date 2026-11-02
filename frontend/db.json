@@ -1,0 +1,102 @@
+{
+  "instrumente": [
+    {
+      "id": 1,
+      "nume": "Chitară Acustică Yamaha FG800",
+      "categorie": "corzi",
+      "inStoc": true,
+      "pret": 1250,
+      "imagine": "/images/guitar-acoustic.jpg"
+    },
+    {
+      "id": 2,
+      "nume": "Pian Digital Roland FP-30X",
+      "categorie": "clape",
+      "inStoc": false,
+      "pret": 3400,
+      "imagine": "/images/piano-digital.jpg"
+    },
+    {
+      "id": 3,
+      "nume": "Set Tobe Acustice Pearl Export",
+      "categorie": "percutie",
+      "inStoc": true,
+      "pret": 4200,
+      "imagine": "/images/drum-set.jpg"
+    },
+    {
+      "id": 4,
+      "nume": "Chitară Electrică Fender Stratocaster",
+      "categorie": "corzi",
+      "inStoc": true,
+      "pret": 4950,
+      "imagine": "/images/guitar-electric.jpg"
+    },
+    {
+      "id": 5,
+      "nume": "Sintetizator Korg Minilogue XD",
+      "categorie": "clape",
+      "inStoc": true,
+      "pret": 2890,
+      "imagine": "/images/synth.jpg"
+    },
+    {
+      "id": 6,
+      "nume": "Saxofon Alto Yamaha YAS-280",
+      "categorie": "suflat",
+      "inStoc": false,
+      "pret": 5100,
+      "imagine": "/images/saxophone.jpg"
+    },
+    {
+      "id": 7,
+      "nume": "Cajon Percuție Meinl Snarecraft",
+      "categorie": "percutie",
+      "inStoc": true,
+      "pret": 650,
+      "imagine": "/images/cajon.jpg"
+    },
+    {
+      "id": 8,
+      "nume": "Trompetă Bach Stradivarius 180S37",
+      "categorie": "suflat",
+      "inStoc": true,
+      "pret": 6800,
+      "imagine": "/images/trumpet.jpg"
+    },
+    {
+      "id": 9,
+      "nume": "Chitară Bas Ibanez SR300E",
+      "categorie": "corzi",
+      "inStoc": true,
+      "pret": 1750,
+      "imagine": "/images/guitar-bass.jpg"
+    }
+  ],
+  "comenzi": [
+    {
+      "numar": "ARM-8262",
+      "data": "02.11.2026, 15:20:17",
+      "client": {
+        "nume": "Achim Andrei",
+        "telefon": "0760027614",
+        "email": null,
+        "oras": "Arges Cateasca",
+        "adresa": "Strada principala nr 234 La primar la poarta",
+        "observatii": "Cand ajungeti strigati VIORELEEEE!"
+      },
+      "plata": "Card online (3D Secure)",
+      "total": 1250,
+      "articole": [
+        {
+          "id": 1,
+          "nume": "Chitară Acustică Yamaha FG800",
+          "pret": 1250,
+          "cantitate": 1,
+          "subtotal": 1250
+        }
+      ],
+      "id": 1
+    }
+  ]
+}

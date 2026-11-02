@@ -3,6 +3,9 @@
 - [x] Etapa 2: Logica datelor în JavaScript
 - [x] Etapa 3: Proiect Vite și React
 - [x] Etapa 4: Componente
+- [x] Etapa 5: State local și evenimente
+- [x] Etapa 6: Date de la un mock API
+- [ ] Etapa 7: Formular și validare
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -22,13 +25,12 @@ JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-u
 
 ## Etapa 3: Inițializarea proiectului (Vite și React)
 
-Aplicația se află acum în folderul `frontend/`, construită cu Vite și React[cite: 1, 9]. Datele din Etapa 2 au fost mutate în componenta principală (`App.jsx`), iar stilurile din Etapa 1 au fost integrate în `App.css` Lista de instrumente muzicale este afișată temporar ca text brut (JSON), urmând ca în Etapa 4 să fie transformată în componente cu carduri de produs.
+Aplicația se află acum în folderul `frontend/`, construită cu Vite și React. Datele din Etapa 2 au fost mutate în componenta principală (`App.jsx`), iar stilurile din Etapa 1 au fost integrate în `App.css`. Lista de instrumente muzicale este afișată temporar ca text brut (JSON), urmând ca în Etapa 4 să fie transformată în componente cu carduri de produs.
 
 ## Etapa 4: Componente
 Lista de instrumente este randată dinamic din date prin intermediul a două componente React modulare:
 - `InstrumentList`: Primește întregul array prin `props`, verifică dacă lista este goală (randare condiționată cu mesaj explicit) și parcurge elementele folosind `.map()` și atributul unicitate `key={instrument.id}`.
 - `InstrumentCard`: Primește un singur obiect prin `props` și afișează detaliile cardului, badge-ul de categorie și starea disponibilității (în stoc / stoc epuizat, modificând aspectul vizual conform stării).
-
 
 ### Tabel de verificare - Etapa 4
 
@@ -42,10 +44,37 @@ Lista de instrumente este randată dinamic din date prin intermediul a două com
 | **S4-R6** | secțiunea Stage 4 în README + Jurnal AI | [README.md](README.md), [ai-log/etapa4.md](ai-log/etapa4.md) | citește |
 | **S4-R7** | commit-ul "Stage 4" urcat pe GitHub | [Commit Stage 4](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/84dcc6b) | istoric commit-uri |
 
-## Cum se rulează aplicația
-1. Navighează în folderul dedicat interfeței:
+## Etapa 5: State local și evenimente
+Aplicația permite interacțiunea dinamică cu utilizatorul prin evenimente și stare locală:
+- Modificarea stocului unui instrument prin buton dedicat (`handleToggle`), actualizând imutabil starea.
+- Ștergerea unui instrument din catalog (`handleDelete`).
+- Filtrarea dinamică pe categorii (toate, corzi, clape, percuție, suflat).
+- Coș de cumpărături interactiv (`CartDrawer`), cu adăugare de produse, ajustare cantități și calcul automat de total.
+- Comutare temă Dark / Light cu salvarea preferinței pe document.
+
+## Etapa 6: Date de la un mock API
+Datele catalogului sunt servite dintr-un server REST simulat cu `json-server` din fișierul `db.json`. Aplicația preia datele la montarea componentei folosind `useEffect` și `fetch` asincron, tratând stările de încărcare, succes și eroare.
+
+### Cum se rulează aplicația (în două terminale paralele):
+1. **Terminal 1 - Pornire API REST (port 3001)**:
    ```bash
    cd frontend
-   npm install
+   npm run api
+   ```
+2. **Terminal 2 - Pornire aplicație React Vite (port 5173)**:
+   ```bash
+   cd frontend
    npm run dev
-   
+   ```
+
+### Tabel de verificare - Etapa 6
+
+| ID | Cerință | Unde (permalink) | Cum se verifică |
+| :--- | :--- | :--- | :--- |
+| **S6-R1** | `npm run api` pornește, iar ruta resursei afișează JSON în browser | `frontend/package.json`, `frontend/db.json` | deschide `http://localhost:3001/instrumente` |
+| **S6-R2** | Datele nu mai sunt scrise în codul React | [frontend/src/App.jsx](frontend/src/App.jsx) (`useState([])`) | citește codul |
+| **S6-R3** | La încărcare apare mesajul de așteptare | [frontend/src/App.jsx](frontend/src/App.jsx), [frontend/src/App.css](frontend/src/App.css) | rulează `npx json-server --watch db.json --port 3001 --delay 4000` |
+| **S6-R4** | Cu API-ul oprit apare mesajul de eroare explicit, nu o pagină goală | [frontend/src/App.jsx](frontend/src/App.jsx), [frontend/src/App.css](frontend/src/App.css) | oprește `npm run api`, reîncarcă pagina |
+| **S6-R5** | `fetch` apare doar în `api.js`, iar adresa se citește din variabilă de mediu | [frontend/src/api.js](frontend/src/api.js), [frontend/.env.example](frontend/.env.example) | căutare după `fetch` |
+| **S6-R6** | README-ul conține secțiunea etapei, iar `ai-log/etapa-06.md` este completat | [README.md](README.md), [ai-log/etapa-06.md](ai-log/etapa-06.md) | citește fișierele |
+| **S6-R7** | Commit-ul „Stage 6: data from a mock API” este publicat pe GitHub | Istoricul Git | `git log` |

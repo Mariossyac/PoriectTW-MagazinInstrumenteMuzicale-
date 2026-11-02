@@ -7,7 +7,8 @@ export default function CartDrawer({
   onCreste,
   onScade,
   onSterge,
-  onGoleste
+  onGoleste,
+  onDeschideCheckout
 }) {
   if (!isOpen) return null;
 
@@ -118,7 +119,7 @@ export default function CartDrawer({
             <button
               type="button"
               className="btn-checkout"
-              onClick={() => alert(`Comandă plasată cu succes în valoare de ${totalCos.toLocaleString("ro-RO")} RON! Îți mulțumim!`)}
+              onClick={onDeschideCheckout}
             >
               Finalizează Comanda
             </button>
@@ -136,4 +137,3 @@ export default function CartDrawer({
     </div>
   );
 }
-
