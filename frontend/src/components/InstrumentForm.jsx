@@ -1,5 +1,5 @@
 // frontend/src/components/InstrumentForm.jsx
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const CATEGORII = [
   { value: "corzi", label: "Corzi" },
@@ -10,15 +10,68 @@ const CATEGORII = [
 const NUME_MAX = 100;
 const PRET_MIN = 1;
 const PRET_MAX = 100000;
+const IMAGINE_TIPURI = ["image/jpeg", "image/png", "image/webp"];
+const IMAGINE_MAX_MB = 1;
+
+// Citește fișierul ales și îl transformă în text (data URL base64), salvabil în db.json
+function citesteImagine(fisier) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Imaginea nu a putut fi citită."));
+    reader.readAsDataURL(fisier);
+  });
+}
 
 // Formular controlat: state-ul React este sursa de adevăr pentru câmpuri
 export default function InstrumentForm({ onAdd }) {
   const [nume, setNume] = useState("");
   const [categorie, setCategorie] = useState("corzi");
   const [pret, setPret] = useState("");
+  const [imagine, setImagine] = useState(null); // data URL sau null (opțional)
   const [eroare, setEroare] = useState("");
-  const [campInvalid, setCampInvalid] = useState(null); // "nume" | "pret" | null
+  const [campInvalid, setCampInvalid] = useState(null); // "nume" | "pret" | "imagine" | null
   const [trimite, setTrimite] = useState(false);
+
+  // Câmpul de tip file nu poate primi value din React; îl golim prin ref
+  const fisierRef = useRef(null);
+
+  function golesteImagine() {
+    setImagine(null);
+    if (fisierRef.current) fisierRef.current.value = "";
+  }
+
+  // Validarea imaginii se face imediat ce este aleasă
+  async function handleImagine(e) {
+    const fisier = e.target.files[0];
+    if (!fisier) {
+      golesteImagine();
+      return;
+    }
+    if (!IMAGINE_TIPURI.includes(fisier.type)) {
+      golesteImagine();
+      setEroare("Imaginea trebuie să fie JPG, PNG sau WEBP.");
+      setCampInvalid("imagine");
+      return;
+    }
+    if (fisier.size > IMAGINE_MAX_MB * 1024 * 1024) {
+      golesteImagine();
+      setEroare(`Imaginea are maximum ${IMAGINE_MAX_MB} MB.`);
+      setCampInvalid("imagine");
+      return;
+    }
+    try {
+      setImagine(await citesteImagine(fisier));
+      if (campInvalid === "imagine") {
+        setEroare("");
+        setCampInvalid(null);
+      }
+    } catch (err) {
+      golesteImagine();
+      setEroare(err.message);
+      setCampInvalid("imagine");
+    }
+  }
 
   // Întoarce { camp, mesaj } la prima problemă găsită sau null dacă datele sunt valide
   function valideaza() {
@@ -58,12 +111,13 @@ export default function InstrumentForm({ onAdd }) {
         categorie,
         pret: Number(pret),
         epuizat: false,
-        imagine: null
+        imagine
       });
       // Golire doar după ce serverul a confirmat salvarea
       setNume("");
       setCategorie("corzi");
       setPret("");
+      golesteImagine();
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -126,6 +180,34 @@ export default function InstrumentForm({ onAdd }) {
           aria-invalid={campInvalid === "pret"}
           data-testid="form-pret"
         />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="form-imagine" className="form-label">
+          Poză (opțional)
+        </label>
+        <input
+          id="form-imagine"
+          ref={fisierRef}
+          type="file"
+          accept={IMAGINE_TIPURI.join(",")}
+          className="form-input form-file"
+          onChange={handleImagine}
+          aria-invalid={campInvalid === "imagine"}
+          aria-describedby="form-imagine-hint"
+          data-testid="form-imagine"
+        />
+        <span id="form-imagine-hint" className="form-hint">
+          JPG, PNG sau WEBP, maximum {IMAGINE_MAX_MB} MB. Fără poză se afișează 🎵.
+        </span>
+        {imagine && (
+          <div className="image-preview">
+            <img src={imagine} alt="Previzualizare poză instrument" />
+            <button type="button" className="btn-remove-image" onClick={golesteImagine}>
+              Elimină poza
+            </button>
+          </div>
+        )}
       </div>
 
       {eroare && (

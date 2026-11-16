@@ -84,7 +84,8 @@ Datele catalogului sunt servite dintr-un server REST simulat cu `json-server` di
 Instrumentele noi se adaugă direct din pagină, prin formularul `InstrumentForm` (coloana din stânga). Formularul este controlat (fiecare câmp are `value` și `onChange`), validează datele înainte de trimitere și afișează mesajul de eroare în pagină, nu cu `alert`:
 - **Nume** obligatoriu, între 3 și 100 de caractere;
 - **Categorie** din lista derulantă (corzi, clape, percuție, suflat);
-- **Preț** obligatoriu, număr între 1 și 100.000 RON (validarea suplimentară a temei).
+- **Preț** obligatoriu, număr între 1 și 100.000 RON (validarea suplimentară a temei);
+- **Poză** opțională, încărcată din calculator (JPG, PNG sau WEBP, maximum 1 MB), cu previzualizare; se salvează în `db.json` ca text base64. Fără poză, cardul afișează 🎵.
 
 Toate modificările trec întâi prin API și abia apoi ajung pe ecran, cu obiectul întors de server:
 - adăugare: `POST /instrumente` (id-ul este generat de json-server);
