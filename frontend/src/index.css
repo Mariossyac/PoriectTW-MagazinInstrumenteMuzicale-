@@ -1,0 +1,298 @@
+/* Stiluri globale: variabile de culoare, elemente de bază și clase comune.
+   Stilurile de componentă stau în fișiere *.module.css, lângă componente. */
+
+/* Variabile CSS pentru tema luminoasă (implicit) */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --card-subtle: #f1f5f9;
+  --text: #1e293b;
+  --text-heading: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --mare: #ef4444; /* culoare acțiune de ștergere / pericol */
+  --mare-soft: rgba(239, 68, 68, 0.1);
+  --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.06), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 12px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 10px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* Tema sistemului, dacă utilizatorul nu a ales explicit tema luminoasă */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1117;
+    --card: #181b24;
+    --card-subtle: #222634;
+    --text: #e2e8f0;
+    --text-heading: #f8fafc;
+    --muted: #94a3b8;
+    --border: #2e3446;
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.2);
+    --mare: #f87171;
+    --mare-soft: rgba(248, 113, 113, 0.15);
+    --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 12px 28px -3px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Etapa 5: tema aleasă din buton are prioritate față de cea a sistemului */
+:root[data-theme="dark"] {
+  --bg: #0f1117;
+  --card: #181b24;
+  --card-subtle: #222634;
+  --text: #e2e8f0;
+  --text-heading: #f8fafc;
+  --muted: #94a3b8;
+  --border: #2e3446;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.2);
+  --mare: #f87171;
+  --mare-soft: rgba(248, 113, 113, 0.15);
+  --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px -3px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Badge-uri de categorie (folosite în card și în pagina de detaliu) */
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.badge-corzi { background-color: #e11d48; }
+.badge-clape { background-color: #d97706; }
+.badge-percutie { background-color: #059669; }
+.badge-suflat { background-color: #4f46e5; }
+
+/* Buton de Ștergere */
+.btn-danger {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--mare);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+  background: var(--mare);
+  border-color: var(--mare);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* Mesaj pentru listă goală */
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 3rem 1rem;
+  grid-column: 1 / -1;
+  background-color: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* Câmpuri de formular comune (formularul de adăugare și checkout) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.req {
+  color: var(--mare);
+  margin-left: 0.2rem;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.input-error {
+  border-color: var(--mare) !important;
+  background-color: var(--error-bg);
+}
+
+.error-hint {
+  font-size: 0.78rem;
+  color: var(--mare);
+  font-weight: 500;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   Etapa 6 (completare): mesaje de încărcare și eroare
+   ============================================================ */
+:root {
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --error-bg: rgba(248, 113, 113, 0.12);
+    --error-border: rgba(248, 113, 113, 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --error-border: rgba(248, 113, 113, 0.45);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: rotire 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rotire {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 10px;
+  color: var(--mare);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.error-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.error-container .error {
+  flex: 1 1 280px;
+}
+
+.retry-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

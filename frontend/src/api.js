@@ -21,6 +21,11 @@ export function fetchInstrumente() {
   return request("/instrumente");
 }
 
+// Etapa 8: un singur instrument, pentru pagina de detaliu
+export function fetchInstrument(id) {
+  return request(`/instrumente/${id}`);
+}
+
 export function createInstrument(instrument) {
   return request("/instrumente", { method: "POST", body: JSON.stringify(instrument) });
 }

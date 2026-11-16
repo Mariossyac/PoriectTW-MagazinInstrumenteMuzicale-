@@ -1,0 +1,47 @@
+.page {
+  max-width: 640px;
+  width: 100%;
+  margin: 3rem auto;
+  padding: 0 1.75rem;
+}
+
+.box {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.box :global(.info) {
+  justify-content: center;
+  border: none;
+  padding: 0.5rem 0 1.25rem;
+}
+
+.code {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.back {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 0 1rem;
+  }
+}

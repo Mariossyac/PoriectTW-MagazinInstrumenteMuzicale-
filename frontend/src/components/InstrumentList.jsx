@@ -1,5 +1,6 @@
 // frontend/src/components/InstrumentList.jsx
 import InstrumentCard from "./InstrumentCard.jsx";
+import styles from "./InstrumentList.module.css";
 
 // Primește lista și funcțiile și le transmite fiecărui card
 export default function InstrumentList({ instrumente, onToggle, onDelete, onAddToCart }) {
@@ -12,7 +13,7 @@ export default function InstrumentList({ instrumente, onToggle, onDelete, onAddT
   }
 
   return (
-    <ul className="instrument-list">
+    <ul className={styles.instrumentList}>
       {instrumente.map((instrument) => (
         <InstrumentCard
           key={instrument.id}

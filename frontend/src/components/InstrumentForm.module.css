@@ -1,0 +1,83 @@
+.form :global(.error) {
+  margin-bottom: 1rem;
+}
+
+/* Câmpul greșit, marcat prin aria-invalid */
+.form :global(.form-input)[aria-invalid="true"] {
+  border-color: var(--mare);
+  background-color: var(--error-bg);
+}
+
+.btn-form-submit {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-form-submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* Buton dezactivat cât timp se trimite */
+.btn-form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Etapa 7: poza opțională din formular */
+.form-file {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.form-file::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.image-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.image-preview img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.btn-remove-image {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--mare);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-remove-image:hover {
+  border-color: var(--mare);
+  background: var(--mare-soft);
+}

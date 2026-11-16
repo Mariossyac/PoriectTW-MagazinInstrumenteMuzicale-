@@ -1,4 +1,5 @@
 // frontend/src/components/CartDrawer.jsx
+import styles from "./CartDrawer.module.css";
 
 export default function CartDrawer({
   isOpen,
@@ -16,18 +17,18 @@ export default function CartDrawer({
   const totalArticole = cos.reduce((acc, item) => acc + item.cantitate, 0);
 
   return (
-    <div className="cart-backdrop" onClick={onClose}>
-      <aside className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+    <div className={styles.cartBackdrop} onClick={onClose}>
+      <aside className={styles.cartDrawer} onClick={(e) => e.stopPropagation()}>
         {/* Header Coș */}
-        <div className="cart-header">
-          <div className="cart-header-title">
+        <div className={styles.cartHeader}>
+          <div className={styles.cartHeaderTitle}>
             <span className="cart-icon">🛒</span>
             <h3>Coșul meu</h3>
-            <span className="cart-badge-count">{totalArticole}</span>
+            <span className={styles.cartBadgeCount}>{totalArticole}</span>
           </div>
           <button
             type="button"
-            className="cart-close-btn"
+            className={styles.cartCloseBtn}
             onClick={onClose}
             aria-label="Închide coșul"
           >
@@ -36,48 +37,54 @@ export default function CartDrawer({
         </div>
 
         {/* Corpul Coșului */}
-        <div className="cart-body">
+        <div className={styles.cartBody}>
           {cos.length === 0 ? (
-            <div className="cart-empty">
-              <span className="empty-cart-icon">🛍️</span>
-              <p className="empty-title">Coșul tău este gol</p>
-              <p className="empty-subtitle">
+            <div className={styles.cartEmpty}>
+              <span className={styles.emptyCartIcon}>🛍️</span>
+              <p className={styles.emptyTitle}>Coșul tău este gol</p>
+              <p className={styles.emptySubtitle}>
                 Explorează catalogul și adaugă instrumentele muzicale dorite.
               </p>
-              <button type="button" className="btn-continue" onClick={onClose}>
+              <button type="button" className={styles.btnContinue} onClick={onClose}>
                 Continuă cumpărăturile
               </button>
             </div>
           ) : (
-            <ul className="cart-items-list">
+            <ul className={styles.cartItemsList}>
               {cos.map((item) => (
-                <li key={item.id} className="cart-item">
-                  <img
-                    src={item.imagine}
-                    alt={item.nume}
-                    className="cart-item-img"
-                  />
-                  <div className="cart-item-details">
-                    <h4 className="cart-item-name">{item.nume}</h4>
-                    <span className="cart-item-price">
+                <li key={item.id} className={styles.cartItem}>
+                  {item.imagine ? (
+                    <img
+                      src={item.imagine}
+                      alt={item.nume}
+                      className={styles.cartItemImg}
+                    />
+                  ) : (
+                    <span className={styles.cartItemPlaceholder} aria-hidden="true">
+                      🎵
+                    </span>
+                  )}
+                  <div className={styles.cartItemDetails}>
+                    <h4 className={styles.cartItemName}>{item.nume}</h4>
+                    <span className={styles.cartItemPrice}>
                       {item.pret.toLocaleString("ro-RO")} RON
                     </span>
 
                     {/* Controale cantitate */}
-                    <div className="cart-qty-controls">
-                      <div className="qty-buttons">
+                    <div className={styles.cartQtyControls}>
+                      <div className={styles.qtyButtons}>
                         <button
                           type="button"
-                          className="qty-btn"
+                          className={styles.qtyBtn}
                           onClick={() => onScade(item.id)}
                           aria-label={`Scade cantitatea pentru ${item.nume}`}
                         >
                           -
                         </button>
-                        <span className="qty-value">{item.cantitate}</span>
+                        <span className={styles.qtyValue}>{item.cantitate}</span>
                         <button
                           type="button"
-                          className="qty-btn"
+                          className={styles.qtyBtn}
                           onClick={() => onCreste(item.id)}
                           aria-label={`Crește cantitatea pentru ${item.nume}`}
                         >
@@ -85,7 +92,7 @@ export default function CartDrawer({
                         </button>
                       </div>
 
-                      <span className="cart-item-subtotal">
+                      <span className={styles.cartItemSubtotal}>
                         {(item.pret * item.cantitate).toLocaleString("ro-RO")} RON
                       </span>
                     </div>
@@ -93,7 +100,7 @@ export default function CartDrawer({
 
                   <button
                     type="button"
-                    className="cart-item-remove"
+                    className={styles.cartItemRemove}
                     onClick={() => onSterge(item.id)}
                     aria-label={`Elimină ${item.nume} din coș`}
                     title="Elimină din coș"
@@ -108,17 +115,17 @@ export default function CartDrawer({
 
         {/* Footer Coș */}
         {cos.length > 0 && (
-          <div className="cart-footer">
-            <div className="cart-summary-row">
-              <span className="summary-label">Total de plată:</span>
-              <span className="summary-total">
+          <div className={styles.cartFooter}>
+            <div className={styles.cartSummaryRow}>
+              <span className={styles.summaryLabel}>Total de plată:</span>
+              <span className={styles.summaryTotal}>
                 {totalCos.toLocaleString("ro-RO")} <span className="currency">RON</span>
               </span>
             </div>
 
             <button
               type="button"
-              className="btn-checkout"
+              className={styles.btnCheckout}
               onClick={onDeschideCheckout}
             >
               Finalizează Comanda
@@ -126,7 +133,7 @@ export default function CartDrawer({
 
             <button
               type="button"
-              className="btn-clear-cart"
+              className={styles.btnClearCart}
               onClick={onGoleste}
             >
               Golește tot coșul

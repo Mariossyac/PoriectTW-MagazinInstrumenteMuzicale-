@@ -1,4 +1,5 @@
 // frontend/src/components/OrdersModal.jsx
+import styles from "./OrdersModal.module.css";
 
 export default function OrdersModal({ isOpen, onClose, comenzi }) {
   if (!isOpen) return null;
@@ -14,16 +15,16 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
   }
 
   return (
-    <div className="orders-backdrop" onClick={onClose}>
-      <div className="orders-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="orders-header">
+    <div className={styles.ordersBackdrop} onClick={onClose}>
+      <div className={styles.ordersModal} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.ordersHeader}>
           <div>
-            <span className="orders-pill">Sesiune activă</span>
-            <h2 className="orders-title">Comenzile din această sesiune</h2>
+            <span className={styles.ordersPill}>Sesiune activă</span>
+            <h2 className={styles.ordersTitle}>Comenzile din această sesiune</h2>
           </div>
           <button
             type="button"
-            className="orders-close-btn"
+            className={styles.ordersCloseBtn}
             onClick={onClose}
             aria-label="Închide istoricul comenzilor"
           >
@@ -31,24 +32,24 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
           </button>
         </div>
 
-        <div className="orders-body">
+        <div className={styles.ordersBody}>
           {comenzi.length === 0 ? (
-            <div className="orders-empty">
-              <span className="empty-orders-icon">📦</span>
-              <p className="empty-orders-title">Nicio comandă plasată încă în această sesiune</p>
-              <p className="empty-orders-sub">
+            <div className={styles.ordersEmpty}>
+              <span className={styles.emptyOrdersIcon}>📦</span>
+              <p className={styles.emptyOrdersTitle}>Nicio comandă plasată încă în această sesiune</p>
+              <p className={styles.emptyOrdersSub}>
                 Toate comenzile finalizate vor fi înregistrate în <code>frontend/db.json</code> (cheia <code>comenzi</code>) și listate aici.
               </p>
             </div>
           ) : (
             <div className="orders-list">
-              <div className="orders-actions-bar">
-                <p className="orders-count-text">
+              <div className={styles.ordersActionsBar}>
+                <p className={styles.ordersCountText}>
                   Ai plasat <strong>{comenzi.length}</strong> {comenzi.length === 1 ? "comandă" : "comenzi"} în această sesiune:
                 </p>
                 <button
                   type="button"
-                  className="btn-download-json"
+                  className={styles.btnDownloadJson}
                   onClick={handleDownloadJson}
                   title="Descarcă fișierul JSON cu comenzile"
                 >
@@ -57,41 +58,41 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
               </div>
 
               {comenzi.map((cmd) => (
-                <div key={cmd.numar} className="order-card">
-                  <div className="order-card-header">
+                <div key={cmd.numar} className={styles.orderCard}>
+                  <div className={styles.orderCardHeader}>
                     <div>
-                      <span className="order-badge">#{cmd.numar}</span>
-                      <span className="order-date">{cmd.data}</span>
+                      <span className={styles.orderBadge}>#{cmd.numar}</span>
+                      <span className={styles.orderDate}>{cmd.data}</span>
                     </div>
-                    <span className="order-total-badge">
+                    <span className={styles.orderTotalBadge}>
                       {cmd.total.toLocaleString("ro-RO")} RON
                     </span>
                   </div>
 
-                  <div className="order-card-details">
-                    <p className="order-detail-line">
+                  <div className={styles.orderCardDetails}>
+                    <p className={styles.orderDetailLine}>
                       <strong>Client:</strong> {cmd.client.nume} ({cmd.client.telefon})
                     </p>
-                    <p className="order-detail-line">
+                    <p className={styles.orderDetailLine}>
                       <strong>Livrare la:</strong> {cmd.client.oras}, {cmd.client.adresa}
                     </p>
-                    <p className="order-detail-line">
+                    <p className={styles.orderDetailLine}>
                       <strong>Metodă plată:</strong> {cmd.plata}
                     </p>
                     {cmd.client.observatii && (
-                      <p className="order-detail-line">
+                      <p className={styles.orderDetailLine}>
                         <strong>Observații:</strong> <em>{cmd.client.observatii}</em>
                       </p>
                     )}
                   </div>
 
-                  <div className="order-products-box">
-                    <span className="order-products-title">Produse comandate:</span>
-                    <ul className="order-products-list">
+                  <div className={styles.orderProductsBox}>
+                    <span className={styles.orderProductsTitle}>Produse comandate:</span>
+                    <ul className={styles.orderProductsList}>
                       {cmd.articole.map((art) => (
-                        <li key={art.id} className="order-product-item">
+                        <li key={art.id} className={styles.orderProductItem}>
                           <span>{art.cantitate} × {art.nume}</span>
-                          <span className="product-subtotal">{art.subtotal.toLocaleString("ro-RO")} RON</span>
+                          <span className={styles.productSubtotal}>{art.subtotal.toLocaleString("ro-RO")} RON</span>
                         </li>
                       ))}
                     </ul>

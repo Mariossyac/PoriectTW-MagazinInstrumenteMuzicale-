@@ -1,4 +1,5 @@
 // frontend/src/components/CheckoutModal.jsx
+import styles from "./CheckoutModal.module.css";
 import { useState } from "react";
 
 export default function CheckoutModal({
@@ -69,17 +70,17 @@ export default function CheckoutModal({
   }
 
   return (
-    <div className="checkout-backdrop" onClick={onClose}>
-      <div className="checkout-modal" onClick={(e) => e.stopPropagation()}>
+    <div className={styles.checkoutBackdrop} onClick={onClose}>
+      <div className={styles.checkoutModal} onClick={(e) => e.stopPropagation()}>
         {/* Header Modal */}
-        <div className="checkout-header">
+        <div className={styles.checkoutHeader}>
           <div>
-            <span className="checkout-pill">Finalizare comandă</span>
-            <h2 className="checkout-title">Detalii Livrare & Plată</h2>
+            <span className={styles.checkoutPill}>Finalizare comandă</span>
+            <h2 className={styles.checkoutTitle}>Detalii Livrare & Plată</h2>
           </div>
           <button
             type="button"
-            className="checkout-close-btn"
+            className={styles.checkoutCloseBtn}
             onClick={onClose}
             aria-label="Închide fereastra de comandă"
           >
@@ -87,10 +88,10 @@ export default function CheckoutModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="checkout-form-container">
+        <form onSubmit={handleSubmit} className={styles.checkoutFormContainer}>
           {/* Coloana Stânga: Formular Date */}
           <div className="checkout-form-fields">
-            <h3 className="form-section-title">1. Informații de Contact & Livrare</h3>
+            <h3 className={styles.formSectionTitle}>1. Informații de Contact & Livrare</h3>
 
             <div className="form-group">
               <label htmlFor="nume" className="form-label">
@@ -168,9 +169,9 @@ export default function CheckoutModal({
               {erori.adresa && <span className="error-hint">{erori.adresa}</span>}
             </div>
 
-            <h3 className="form-section-title">2. Metodă de Plată</h3>
-            <div className="payment-options">
-              <label className={`payment-option ${metodaPlata === "card" ? "selected" : ""}`}>
+            <h3 className={styles.formSectionTitle}>2. Metodă de Plată</h3>
+            <div className={styles.paymentOptions}>
+              <label className={`${styles.paymentOption} ${metodaPlata === "card" ? styles.selected : ""}`}>
                 <input
                   type="radio"
                   name="metodaPlata"
@@ -178,14 +179,14 @@ export default function CheckoutModal({
                   checked={metodaPlata === "card"}
                   onChange={() => setMetodaPlata("card")}
                 />
-                <span className="payment-icon">💳</span>
-                <div className="payment-info">
-                  <span className="payment-title">Plată online cu cardul</span>
-                  <span className="payment-desc">Tranzacție securizată 3D Secure</span>
+                <span className={styles.paymentIcon}>💳</span>
+                <div className={styles.paymentInfo}>
+                  <span className={styles.paymentTitle}>Plată online cu cardul</span>
+                  <span className={styles.paymentDesc}>Tranzacție securizată 3D Secure</span>
                 </div>
               </label>
 
-              <label className={`payment-option ${metodaPlata === "ramburs" ? "selected" : ""}`}>
+              <label className={`${styles.paymentOption} ${metodaPlata === "ramburs" ? styles.selected : ""}`}>
                 <input
                   type="radio"
                   name="metodaPlata"
@@ -193,10 +194,10 @@ export default function CheckoutModal({
                   checked={metodaPlata === "ramburs"}
                   onChange={() => setMetodaPlata("ramburs")}
                 />
-                <span className="payment-icon">💵</span>
-                <div className="payment-info">
-                  <span className="payment-title">Ramburs la livrare</span>
-                  <span className="payment-desc">Plătești curierului la primirea coletului</span>
+                <span className={styles.paymentIcon}>💵</span>
+                <div className={styles.paymentInfo}>
+                  <span className={styles.paymentTitle}>Ramburs la livrare</span>
+                  <span className={styles.paymentDesc}>Plătești curierului la primirea coletului</span>
                 </div>
               </label>
             </div>
@@ -217,42 +218,48 @@ export default function CheckoutModal({
           </div>
 
           {/* Coloana Dreapta: Rezumat Comandă */}
-          <div className="checkout-order-summary">
-            <h3 className="summary-title">Rezumatul Comenzii</h3>
-            <p className="summary-articles-count">
+          <div className={styles.checkoutOrderSummary}>
+            <h3 className={styles.summaryTitle}>Rezumatul Comenzii</h3>
+            <p className={styles.summaryArticlesCount}>
               {totalArticole} {totalArticole === 1 ? "instrument muzical" : "instrumente muzicale"}
             </p>
 
-            <ul className="summary-items-list">
+            <ul className={styles.summaryItemsList}>
               {cos.map((item) => (
-                <li key={item.id} className="summary-item-row">
-                  <img src={item.imagine} alt={item.nume} className="summary-item-thumb" />
-                  <div className="summary-item-info">
-                    <span className="summary-item-name">{item.nume}</span>
-                    <span className="summary-item-qty">
+                <li key={item.id} className={styles.summaryItemRow}>
+                  {item.imagine ? (
+                    <img src={item.imagine} alt={item.nume} className={styles.summaryItemThumb} />
+                  ) : (
+                    <span className={styles.summaryItemPlaceholder} aria-hidden="true">
+                      🎵
+                    </span>
+                  )}
+                  <div className={styles.summaryItemInfo}>
+                    <span className={styles.summaryItemName}>{item.nume}</span>
+                    <span className={styles.summaryItemQty}>
                       {item.cantitate} × {item.pret.toLocaleString("ro-RO")} RON
                     </span>
                   </div>
-                  <span className="summary-item-subtotal">
+                  <span className={styles.summaryItemSubtotal}>
                     {(item.pret * item.cantitate).toLocaleString("ro-RO")} RON
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="summary-totals-box">
-              <div className="summary-row">
+            <div className={styles.summaryTotalsBox}>
+              <div className={styles.summaryRow}>
                 <span>Subtotal produse:</span>
                 <span>{totalCos.toLocaleString("ro-RO")} RON</span>
               </div>
-              <div className="summary-row">
+              <div className={styles.summaryRow}>
                 <span>Livrare curier specializat:</span>
-                <span className="free-shipping">GRATUIT 🎁</span>
+                <span className={styles.freeShipping}>GRATUIT 🎁</span>
               </div>
-              <div className="summary-total-divider"></div>
-              <div className="summary-total-final">
+              <div className={styles.summaryTotalDivider}></div>
+              <div className={styles.summaryTotalFinal}>
                 <span>Total de achitat:</span>
-                <span className="total-highlight">
+                <span className={styles.totalHighlight}>
                   {totalCos.toLocaleString("ro-RO")} <span className="curr">RON</span>
                 </span>
               </div>
@@ -260,7 +267,7 @@ export default function CheckoutModal({
 
             <button
               type="submit"
-              className="btn-submit-order"
+              className={styles.btnSubmitOrder}
               disabled={procesare}
             >
               {procesare ? (
@@ -273,7 +280,7 @@ export default function CheckoutModal({
               )}
             </button>
 
-            <p className="security-notice">
+            <p className={styles.securityNotice}>
               🔒 Datele tale sunt protejate. Garanție 24 de luni inclusă pentru toate produsele.
             </p>
           </div>

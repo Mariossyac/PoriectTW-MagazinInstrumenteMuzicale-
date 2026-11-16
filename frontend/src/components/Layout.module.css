@@ -1,0 +1,299 @@
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Magazin */
+.navbar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 3.5rem 0.85rem;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  gap: 0.75rem;
+  z-index: 10;
+}
+
+.navbar-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.logo {
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--text-heading);
+}
+
+.logo .dot {
+  color: var(--accent);
+}
+
+.brand-tagline {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.navbar-bottom-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Buton Coș în Navbar */
+.cart-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-heading);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cart-toggle-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.cart-btn-icon {
+  font-size: 1rem;
+}
+
+.cart-badge-pill {
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.cart-toggle-btn:hover .cart-badge-pill {
+  background: #ffffff;
+  color: var(--accent-hover);
+}
+
+/* Butonul de comutare a temei */
+.theme-toggle {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.orders-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 24px;
+  background-color: var(--card-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-heading);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.orders-nav-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--card);
+  transform: translateY(-1px);
+}
+
+.orders-badge-pill {
+  background-color: var(--accent);
+  color: #1e293b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 12px;
+}
+
+/* Navigația dintre pagini (NavLink) */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.link {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.active:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+.logo-link {
+  text-decoration: none;
+}
+
+/* Conținutul paginii curente (Outlet) */
+.main {
+  flex: 1;
+  width: 100%;
+}
+
+/* Footer Magazin */
+.store-footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background-color: var(--card);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+
+/* Toast Notificare Plasare Comanda */
+.order-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 250;
+  background-color: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  max-width: 480px;
+  animation: toastSlideIn 0.35s ease;
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.order-toast-icon {
+  font-size: 2.2rem;
+}
+
+.order-toast-content h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.order-toast-content p {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.order-number {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.order-toast-close {
+  background: transparent;
+  border: none;
+  font-size: 1.15rem;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.order-toast-close:hover {
+  color: var(--text-heading);
+  background: var(--card-subtle);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+
+  .order-toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+}

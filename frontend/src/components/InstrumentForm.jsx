@@ -1,13 +1,11 @@
 // frontend/src/components/InstrumentForm.jsx
 import { useRef, useState } from "react";
+import { CATEGORII } from "../constants.js";
+import styles from "./InstrumentForm.module.css";
 
-const CATEGORII = [
-  { value: "corzi", label: "Corzi" },
-  { value: "clape", label: "Claviaturi & Piane" },
-  { value: "percutie", label: "Percuție" },
-  { value: "suflat", label: "Suflat" }
-];
 const NUME_MAX = 100;
+const BRAND_MAX = 50;
+const DESCRIERE_MAX = 500;
 const PRET_MIN = 1;
 const PRET_MAX = 100000;
 const IMAGINE_TIPURI = ["image/jpeg", "image/png", "image/webp"];
@@ -28,9 +26,11 @@ export default function InstrumentForm({ onAdd }) {
   const [nume, setNume] = useState("");
   const [categorie, setCategorie] = useState("corzi");
   const [pret, setPret] = useState("");
+  const [brand, setBrand] = useState(""); // opțional
+  const [descriere, setDescriere] = useState(""); // opțional, apare pe pagina de detaliu
   const [imagine, setImagine] = useState(null); // data URL sau null (opțional)
   const [eroare, setEroare] = useState("");
-  const [campInvalid, setCampInvalid] = useState(null); // "nume" | "pret" | "imagine" | null
+  const [campInvalid, setCampInvalid] = useState(null); // numele câmpului greșit sau null
   const [trimite, setTrimite] = useState(false);
 
   // Câmpul de tip file nu poate primi value din React; îl golim prin ref
@@ -90,6 +90,13 @@ export default function InstrumentForm({ onAdd }) {
         mesaj: `Prețul trebuie să fie un număr între ${PRET_MIN} și ${PRET_MAX.toLocaleString("ro-RO")} RON.`
       };
     }
+
+    if (brand.trim().length > BRAND_MAX) {
+      return { camp: "brand", mesaj: `Marca are maximum ${BRAND_MAX} de caractere.` };
+    }
+    if (descriere.trim().length > DESCRIERE_MAX) {
+      return { camp: "descriere", mesaj: `Descrierea are maximum ${DESCRIERE_MAX} de caractere.` };
+    }
     return null;
   }
 
@@ -111,12 +118,16 @@ export default function InstrumentForm({ onAdd }) {
         categorie,
         pret: Number(pret),
         epuizat: false,
-        imagine
+        imagine,
+        brand: brand.trim() || null,
+        descriere: descriere.trim() || null
       });
       // Golire doar după ce serverul a confirmat salvarea
       setNume("");
       setCategorie("corzi");
       setPret("");
+      setBrand("");
+      setDescriere("");
       golesteImagine();
     } catch (err) {
       setEroare(err.message);
@@ -126,7 +137,7 @@ export default function InstrumentForm({ onAdd }) {
   }
 
   return (
-    <form className="instrument-form" onSubmit={handleSubmit} noValidate data-testid="form">
+    <form className={styles.form} onSubmit={handleSubmit} noValidate data-testid="form">
       <div className="form-group">
         <label htmlFor="form-nume" className="form-label">
           Nume instrument <span className="req">*</span>
@@ -183,6 +194,40 @@ export default function InstrumentForm({ onAdd }) {
       </div>
 
       <div className="form-group">
+        <label htmlFor="form-brand" className="form-label">
+          Marcă (opțional)
+        </label>
+        <input
+          id="form-brand"
+          type="text"
+          className="form-input"
+          value={brand}
+          onChange={(e) => setBrand(e.target.value)}
+          placeholder="ex: Yamaha"
+          maxLength={BRAND_MAX}
+          aria-invalid={campInvalid === "brand"}
+          data-testid="form-brand"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="form-descriere" className="form-label">
+          Descriere (opțional)
+        </label>
+        <textarea
+          id="form-descriere"
+          rows="3"
+          className="form-input form-textarea"
+          value={descriere}
+          onChange={(e) => setDescriere(e.target.value)}
+          placeholder="Câteva cuvinte despre instrument, afișate pe pagina lui de detaliu"
+          maxLength={DESCRIERE_MAX}
+          aria-invalid={campInvalid === "descriere"}
+          data-testid="form-descriere"
+        />
+      </div>
+
+      <div className="form-group">
         <label htmlFor="form-imagine" className="form-label">
           Poză (opțional)
         </label>
@@ -191,7 +236,7 @@ export default function InstrumentForm({ onAdd }) {
           ref={fisierRef}
           type="file"
           accept={IMAGINE_TIPURI.join(",")}
-          className="form-input form-file"
+          className={`form-input ${styles.formFile}`}
           onChange={handleImagine}
           aria-invalid={campInvalid === "imagine"}
           aria-describedby="form-imagine-hint"
@@ -201,9 +246,9 @@ export default function InstrumentForm({ onAdd }) {
           JPG, PNG sau WEBP, maximum {IMAGINE_MAX_MB} MB. Fără poză se afișează 🎵.
         </span>
         {imagine && (
-          <div className="image-preview">
+          <div className={styles.imagePreview}>
             <img src={imagine} alt="Previzualizare poză instrument" />
-            <button type="button" className="btn-remove-image" onClick={golesteImagine}>
+            <button type="button" className={styles.btnRemoveImage} onClick={golesteImagine}>
               Elimină poza
             </button>
           </div>
@@ -218,7 +263,7 @@ export default function InstrumentForm({ onAdd }) {
 
       <button
         type="submit"
-        className="btn-form-submit"
+        className={styles.btnFormSubmit}
         disabled={trimite}
         data-testid="form-submit"
       >

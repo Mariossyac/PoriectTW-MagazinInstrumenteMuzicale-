@@ -1,43 +1,40 @@
 // frontend/src/components/InstrumentCard.jsx
-
-const ETICHETE_CATEGORIE = {
-  corzi: "Corzi",
-  clape: "Claviaturi & Piane",
-  percutie: "Percuție",
-  suflat: "Suflat"
-};
+import { Link } from "react-router-dom";
+import { ETICHETE_CATEGORIE } from "../constants.js";
+import styles from "./InstrumentCard.module.css";
 
 export default function InstrumentCard({ instrument, onToggle, onDelete, onAddToCart }) {
   const inStoc = !instrument.epuizat;
 
   return (
     <li
-      className={instrument.epuizat ? "instrument-card done" : "instrument-card"}
+      className={instrument.epuizat ? `${styles.instrumentCard} ${styles.done}` : styles.instrumentCard}
       data-testid="item"
       data-id={instrument.id}
     >
       {/* Imaginea produsului */}
-      <div className="card-image-wrap">
+      <div className={styles.cardImageWrap}>
         {instrument.imagine ? (
           <img
             src={instrument.imagine}
             alt={instrument.nume}
-            className="product-img"
+            className={styles.productImg}
             loading="lazy"
           />
         ) : (
-          <div className="product-img-placeholder">
+          <div className={styles.productImgPlaceholder}>
             <span>🎵</span>
           </div>
         )}
-        <span className={`status ${inStoc ? "status-activ" : "status-epuizat"}`}>
+        <span className={`${styles.status} ${inStoc ? styles.statusActiv : styles.statusEpuizat}`}>
           {inStoc ? "În stoc" : "Stoc epuizat"}
         </span>
       </div>
 
       {/* Corpul cardului de produs */}
-      <div className="card-body">
-        <label className="task-main instrument-main">
+      <div className={styles.cardBody}>
+        {/* div, nu label: titlul este acum link, iar un click pe el nu trebuie să bifeze */}
+        <div className={styles.instrumentMain}>
           <input
             type="checkbox"
             checked={instrument.epuizat}
@@ -45,26 +42,32 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
             aria-label={`Marchează ${instrument.nume} ca epuizat`}
             data-testid="item-toggle"
           />
-          <div className="card-info">
+          <div className={styles.cardInfo}>
             <span className={`badge badge-${instrument.categorie}`}>
               {ETICHETE_CATEGORIE[instrument.categorie] || instrument.categorie}
             </span>
-            <h3 className="product-name" data-testid="item-title">
-              {instrument.nume}
+            <h3 className={styles.productName}>
+              <Link
+                to={`/instrumente/${instrument.id}`}
+                className={styles.productLink}
+                data-testid="item-link"
+              >
+                {instrument.nume}
+              </Link>
             </h3>
           </div>
-        </label>
+        </div>
 
         {/* Footer-ul cardului: Preț + Butoane de Acțiuni */}
-        <div className="card-footer">
-          <div className="product-price">
-            {instrument.pret.toLocaleString("ro-RO")} <span className="currency">RON</span>
+        <div className={styles.cardFooter}>
+          <div className={styles.productPrice}>
+            {instrument.pret.toLocaleString("ro-RO")} <span className={styles.currency}>RON</span>
           </div>
 
-          <div className="card-actions">
+          <div className={styles.cardActions}>
             <button
               type="button"
-              className="btn-add-cart"
+              className={styles.btnAddCart}
               onClick={() => onAddToCart(instrument)}
               disabled={!inStoc}
               aria-label={`Adaugă ${instrument.nume} în coș`}

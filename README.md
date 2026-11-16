@@ -6,7 +6,8 @@
 - [x] Etapa 5: State local și evenimente
 - [x] Etapa 6: Date de la un mock API
 - [x] Etapa 7: Formular și validare
-- [ ] Etapa 8: Rutare și pagină de detaliu
+- [x] Etapa 8: Rutare și pagină de detaliu
+- [ ] Etapa 9: Server propriu cu Express
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -106,3 +107,20 @@ Cererile folosesc funcția comună `request` din `api.js`. Butonul de trimitere 
 | **S7-R6** | `tw.json` și atributele `data-testid` din tabelul 7.3 | [tw.json](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/tw.json), [InstrumentCard.jsx#L14-L80](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/components/InstrumentCard.jsx#L14-L80) | `querySelectorAll` în consolă |
 | **S7-R7** | Secțiunea Etapa 7 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-07.md](ai-log/etapa-07.md) | citește |
 | **S7-R8** | Commit-ul „Stage 7” publicat pe GitHub | [Commit Stage 7](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/7e70dbb) | istoricul de commit-uri |
+
+## Etapa 8: Rutare și pagină de detaliu
+Aplicația are acum mai multe pagini, cu **React Router** (`BrowserRouter` în `main.jsx`, harta rutelor în `App.jsx`):
+
+| Adresă | Pagină | Ce conține |
+| :--- | :--- | :--- |
+| `/` | `InstrumentePage` | hero, formularul de adăugare și catalogul (CRUD-ul din Etapa 7) |
+| `/instrumente/:id` | `InstrumentDetaliuPage` | poză mare, marcă, descriere, preț, disponibilitate, buton „Adaugă în coș” |
+| `/despre` | `DesprePage` | prezentarea aplicației și tehnologiile folosite |
+| `*` | `NotFoundPage` | pagina 404 pentru orice adresă inexistentă |
+
+- **Layout comun** (`components/Layout.jsx`): antetul cu `NavLink` (Catalog, Despre), butoanele Comenzi / Coș / Temă, subsolul și `<Outlet />`. Coșul, comenzile și tema stau în Layout, deci se păstrează la navigarea între pagini; paginile primesc funcțiile coșului prin `useOutletContext()`.
+- **Pagina de detaliu** citește id-ul cu `useParams()` și cere exact acel instrument prin `fetchInstrument(id)`; efectul depinde de `[id]`. Pentru un id inexistent (ex. `/instrumente/999`) afișează un mesaj de eroare și un link înapoi.
+- Titlul fiecărui card este un `Link` către pagina lui de detaliu; navigarea nu reîncarcă documentul.
+- Formularul are două câmpuri opționale noi, **Marcă** și **Descriere**, afișate pe pagina de detaliu.
+- **CSS Modules:** fiecare componentă și pagină are fișierul ei `.module.css`. `index.css` păstrează doar variabilele de culoare (temele luminoasă/întunecată), elementele de bază și clasele comune (`.panel`, `.error`, `.info`, `.empty`, `.btn-danger`, badge-urile, câmpurile de formular). În `vite.config.js`, `localsConvention: "camelCaseOnly"` permite clase `kebab-case` în CSS și `styles.camelCase` în JSX.
+- Valorile fixe (categoriile și etichetele lor) sunt în `src/constants.js`.
