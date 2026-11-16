@@ -92,3 +92,16 @@ Toate modificările trec întâi prin API și abia apoi ajung pe ecran, cu obiec
 - ștergere: `DELETE /instrumente/:id`.
 
 Cererile folosesc funcția comună `request` din `api.js`. Butonul de trimitere este dezactivat cât timp se salvează, iar câmpurile se golesc doar dacă salvarea a reușit. Starea de stoc a fost redenumită din `inStoc` în `epuizat` (checkbox bifat = stoc epuizat), iar fișierul `tw.json` și atributele `data-testid` pregătesc aplicația pentru verificarea automată.
+
+### Tabel de verificare - Etapa 7
+
+| ID | Cerință | Unde (permalink) | Cum se verifică |
+| :--- | :--- | :--- | :--- |
+| **S7-R1** | Formular controlat: `value` + `onChange` pe fiecare câmp | [InstrumentForm.jsx#L84-L122](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/components/InstrumentForm.jsx#L84-L122) | citește codul |
+| **S7-R2** | Numele gol produce un mesaj de eroare și nu se trimite nimic | [InstrumentForm.jsx#L24-L51 (valideaza)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/components/InstrumentForm.jsx#L24-L51) | trimite formularul gol, urmărește fila Network |
+| **S7-R3** | Instrumentul adăugat apare în listă și rămâne după reîncărcare | [App.jsx#L91-L94 (handleAdd)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/App.jsx#L91-L94), [api.js#L24-L26](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/api.js#L24-L26) | adaugă, reîncarcă pagina |
+| **S7-R4** | Bifarea (`epuizat`) și ștergerea rămân după reîncărcare | [App.jsx#L96-L120](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/App.jsx#L96-L120) | bifează / șterge, reîncarcă pagina |
+| **S7-R5** | Buton dezactivat în timpul trimiterii, formular golit doar la succes | [InstrumentForm.jsx#L54-L71](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/components/InstrumentForm.jsx#L54-L71) | `--delay 3000`; oprește API-ul și trimite |
+| **S7-R6** | `tw.json` și atributele `data-testid` din tabelul 7.3 | [tw.json](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/tw.json), [InstrumentCard.jsx#L14-L80](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/7e70dbb/frontend/src/components/InstrumentCard.jsx#L14-L80) | `querySelectorAll` în consolă |
+| **S7-R7** | Secțiunea Etapa 7 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-07.md](ai-log/etapa-07.md) | citește |
+| **S7-R8** | Commit-ul „Stage 7” publicat pe GitHub | [Commit Stage 7](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/7e70dbb) | istoricul de commit-uri |
