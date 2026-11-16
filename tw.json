@@ -1,0 +1,6 @@
+{
+  "resource": "instrumente",
+  "title": "nume",
+  "done": "epuizat",
+  "sample": { "categorie": "suflat", "pret": 1500 }
+}

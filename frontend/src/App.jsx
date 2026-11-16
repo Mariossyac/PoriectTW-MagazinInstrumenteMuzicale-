@@ -5,7 +5,14 @@ import InstrumentList from "./components/InstrumentList.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import CheckoutModal from "./components/CheckoutModal.jsx";
 import OrdersModal from "./components/OrdersModal.jsx";
-import { fetchInstrumente, salveazaComanda } from "./api.js";
+import InstrumentForm from "./components/InstrumentForm.jsx";
+import {
+  createInstrument,
+  deleteInstrument,
+  fetchInstrumente,
+  salveazaComanda,
+  updateInstrument
+} from "./api.js";
 
 const CATEGORII_FILTRU = [
   { id: "toate", eticheta: "Toate" },
@@ -59,7 +66,7 @@ export default function App() {
         }
       } catch (err) {
         if (!ignore) {
-          setError(err.message);
+          setError(`Nu am putut încărca datele: ${err.message}. Rulează npm run api?`);
         }
       } finally {
         if (!ignore) {
@@ -79,16 +86,37 @@ export default function App() {
     setReloadTrigger((prev) => prev + 1);
   }
 
-  // În Etapa 6 modificările rămân locale: se pierd la refresh (rezolvat în Etapa 7)
-  function handleToggle(id) {
-    setInstrumente((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, inStoc: !item.inStoc } : item))
-    );
+  // Etapa 7: întâi serverul, apoi state-ul: pe ecran ajunge doar ce s-a salvat.
+  // Nu prinde eroarea: o lasă să ajungă în formular, care o afișează lângă câmpuri.
+  async function handleAdd(instrument) {
+    const creat = await createInstrument(instrument); // serverul întoarce elementul cu id
+    setInstrumente((prev) => [...prev, creat]);
   }
 
-  function handleDelete(id) {
-    setInstrumente((prev) => prev.filter((item) => item.id !== id));
-    setCos((prev) => prev.filter((item) => item.id !== id));
+  async function handleToggle(id) {
+    const instrument = instrumente.find((item) => item.id === id);
+    try {
+      setError(null);
+      const actualizat = await updateInstrument(id, { epuizat: !instrument.epuizat });
+      setInstrumente((prev) => prev.map((item) => (item.id === id ? actualizat : item)));
+      // Un instrument devenit epuizat nu mai poate rămâne în coș
+      if (actualizat.epuizat) {
+        setCos((prev) => prev.filter((item) => item.id !== id));
+      }
+    } catch (err) {
+      setError(`Nu s-a putut actualiza stocul: ${err.message}`);
+    }
+  }
+
+  async function handleDelete(id) {
+    try {
+      setError(null);
+      await deleteInstrument(id);
+      setInstrumente((prev) => prev.filter((item) => item.id !== id));
+      setCos((prev) => prev.filter((item) => item.id !== id));
+    } catch (err) {
+      setError(`Nu s-a putut șterge instrumentul: ${err.message}`);
+    }
   }
 
   // Comutarea temei
@@ -100,7 +128,7 @@ export default function App() {
 
   // Adăugare în coș (actualizare imutabilă)
   function handleAdaugaInCos(instrument) {
-    if (!instrument.inStoc) return;
+    if (instrument.epuizat) return;
 
     setCos((prev) => {
       const existent = prev.find((item) => item.id === instrument.id);
@@ -208,7 +236,7 @@ export default function App() {
 
   // Valori derivate
   const total = instrumente.length;
-  const active = instrumente.filter((item) => item.inStoc).length;
+  const active = instrumente.filter((item) => !item.epuizat).length;
   const totalArticoleCos = cos.reduce((acc, item) => acc + item.cantitate, 0);
 
   // Filtrare derivată din lista principală
@@ -312,8 +340,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* Catalog magazin */}
+      {/* Etapa 7: formularul în stânga, catalogul în dreapta */}
       <main className="main-container">
+        <aside className="panel form-panel">
+          <h2 className="panel-title">Adaugă instrument</h2>
+          <p className="panel-subtitle">Produsul apare în catalog după ce serverul confirmă salvarea.</p>
+          <InstrumentForm onAdd={handleAdd} />
+        </aside>
+
         <section className="store-section">
           <div className="catalog-header">
             <div>
@@ -326,7 +360,7 @@ export default function App() {
             </div>
             
             {/* Filtre pe categorii - vizibile după încărcare */}
-            {!loading && !error && (
+            {!loading && instrumente.length > 0 && (
               <div className="filter-bar">
                 <span className="filter-label">Categorii:</span>
                 <div className="filter-buttons">
@@ -353,17 +387,17 @@ export default function App() {
 
           {/* Starea de Încărcare */}
           {loading && (
-            <p className="info">
+            <p className="info" data-testid="loading">
               <span className="loading-spinner" aria-hidden="true"></span>
               Se încarcă catalogul de instrumente muzicale...
             </p>
           )}
 
-          {/* Starea de Eroare */}
+          {/* Starea de Eroare (încărcare, bifare sau ștergere eșuată) */}
           {error && (
             <div className="error-container">
-              <p className="error">
-                Nu am putut încărca datele: {error}. Rulează <code>npm run api</code>?
+              <p className="error" role="alert" data-testid="error">
+                {error}
               </p>
               <button type="button" className="retry-btn" onClick={handleRetry}>
                 🔄 Reîncearcă conexiunea
@@ -371,8 +405,8 @@ export default function App() {
             </div>
           )}
 
-          {/* Starea de Succes */}
-          {!loading && !error && (
+          {/* Lista rămâne pe ecran și când o bifare/ștergere eșuează */}
+          {!loading && !(error && instrumente.length === 0) && (
             <InstrumentList
               instrumente={instrumenteFiltrate}
               onToggle={handleToggle}

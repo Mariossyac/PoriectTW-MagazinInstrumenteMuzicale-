@@ -8,8 +8,14 @@ const ETICHETE_CATEGORIE = {
 };
 
 export default function InstrumentCard({ instrument, onToggle, onDelete, onAddToCart }) {
+  const inStoc = !instrument.epuizat;
+
   return (
-    <li className={instrument.inStoc ? "instrument-card" : "instrument-card done"}>
+    <li
+      className={instrument.epuizat ? "instrument-card done" : "instrument-card"}
+      data-testid="item"
+      data-id={instrument.id}
+    >
       {/* Imaginea produsului */}
       <div className="card-image-wrap">
         {instrument.imagine ? (
@@ -24,8 +30,8 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
             <span>🎵</span>
           </div>
         )}
-        <span className={`status ${instrument.inStoc ? "status-activ" : "status-epuizat"}`}>
-          {instrument.inStoc ? "În stoc" : "Stoc epuizat"}
+        <span className={`status ${inStoc ? "status-activ" : "status-epuizat"}`}>
+          {inStoc ? "În stoc" : "Stoc epuizat"}
         </span>
       </div>
 
@@ -34,15 +40,18 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
         <label className="task-main instrument-main">
           <input
             type="checkbox"
-            checked={!instrument.inStoc}
+            checked={instrument.epuizat}
             onChange={() => onToggle(instrument.id)}
-            aria-label={`Comută stocul pentru ${instrument.nume}`}
+            aria-label={`Marchează ${instrument.nume} ca epuizat`}
+            data-testid="item-toggle"
           />
           <div className="card-info">
             <span className={`badge badge-${instrument.categorie}`}>
               {ETICHETE_CATEGORIE[instrument.categorie] || instrument.categorie}
             </span>
-            <h3 className="product-name">{instrument.nume}</h3>
+            <h3 className="product-name" data-testid="item-title">
+              {instrument.nume}
+            </h3>
           </div>
         </label>
 
@@ -51,16 +60,16 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
           <div className="product-price">
             {instrument.pret.toLocaleString("ro-RO")} <span className="currency">RON</span>
           </div>
-          
+
           <div className="card-actions">
             <button
               type="button"
               className="btn-add-cart"
               onClick={() => onAddToCart(instrument)}
-              disabled={!instrument.inStoc}
+              disabled={!inStoc}
               aria-label={`Adaugă ${instrument.nume} în coș`}
             >
-              {instrument.inStoc ? "🛒 În coș" : "Epuizat"}
+              {inStoc ? "🛒 În coș" : "Epuizat"}
             </button>
 
             <button
@@ -68,6 +77,7 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
               className="btn-danger"
               onClick={() => onDelete(instrument.id)}
               aria-label={`Șterge ${instrument.nume}`}
+              data-testid="item-delete"
             >
               Șterge
             </button>

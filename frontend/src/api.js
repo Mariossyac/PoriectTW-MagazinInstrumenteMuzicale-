@@ -2,34 +2,48 @@
 // Toate cererile HTTP stau aici; componentele nu apelează fetch direct.
 export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
-export async function fetchInstrumente() {
-  const res = await fetch(`${API_URL}/instrumente`);
+// Funcție comună: trimite JSON și aruncă eroare dacă răspunsul nu este 2xx
+async function request(path, options = {}) {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: { "Content-Type": "application/json", ...options.headers }
+  });
   if (!res.ok) {
     throw new Error(`Eroare server: ${res.status}`);
   }
-  return res.json();
+  // 204 No Content nu are corp
+  return res.status === 204 ? null : res.json();
 }
 
-// Salvarea unei comenzi în db.json prin json-server
-export async function salveazaComanda(comanda) {
-  const res = await fetch(`${API_URL}/comenzi`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(comanda)
+// --- Instrumente (CRUD) ---
+
+export function fetchInstrumente() {
+  return request("/instrumente");
+}
+
+export function createInstrument(instrument) {
+  return request("/instrumente", { method: "POST", body: JSON.stringify(instrument) });
+}
+
+export function updateInstrument(id, changes) {
+  return request(`/instrumente/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(changes)
   });
-  if (!res.ok) {
-    throw new Error(`Eroare la salvarea comenzii: ${res.status}`);
-  }
-  return res.json();
+}
+
+export function deleteInstrument(id) {
+  return request(`/instrumente/${id}`, { method: "DELETE" });
+}
+
+// --- Comenzi ---
+
+// Salvarea unei comenzi în db.json prin json-server
+export function salveazaComanda(comanda) {
+  return request("/comenzi", { method: "POST", body: JSON.stringify(comanda) });
 }
 
 // Preluarea listei de comenzi salvate
-export async function fetchComenzi() {
-  const res = await fetch(`${API_URL}/comenzi`);
-  if (!res.ok) {
-    throw new Error(`Eroare server: ${res.status}`);
-  }
-  return res.json();
+export function fetchComenzi() {
+  return request("/comenzi");
 }

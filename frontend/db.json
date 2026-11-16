@@ -4,7 +4,7 @@
       "id": 1,
       "nume": "Chitară Acustică Yamaha FG800",
       "categorie": "corzi",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 1250,
       "imagine": "/images/guitar-acoustic.jpg"
     },
@@ -12,7 +12,7 @@
       "id": 2,
       "nume": "Pian Digital Roland FP-30X",
       "categorie": "clape",
-      "inStoc": false,
+      "epuizat": true,
       "pret": 3400,
       "imagine": "/images/piano-digital.jpg"
     },
@@ -20,7 +20,7 @@
       "id": 3,
       "nume": "Set Tobe Acustice Pearl Export",
       "categorie": "percutie",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 4200,
       "imagine": "/images/drum-set.jpg"
     },
@@ -28,7 +28,7 @@
       "id": 4,
       "nume": "Chitară Electrică Fender Stratocaster",
       "categorie": "corzi",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 4950,
       "imagine": "/images/guitar-electric.jpg"
     },
@@ -36,7 +36,7 @@
       "id": 5,
       "nume": "Sintetizator Korg Minilogue XD",
       "categorie": "clape",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 2890,
       "imagine": "/images/synth.jpg"
     },
@@ -44,7 +44,7 @@
       "id": 6,
       "nume": "Saxofon Alto Yamaha YAS-280",
       "categorie": "suflat",
-      "inStoc": false,
+      "epuizat": true,
       "pret": 5100,
       "imagine": "/images/saxophone.jpg"
     },
@@ -52,7 +52,7 @@
       "id": 7,
       "nume": "Cajon Percuție Meinl Snarecraft",
       "categorie": "percutie",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 650,
       "imagine": "/images/cajon.jpg"
     },
@@ -60,7 +60,7 @@
       "id": 8,
       "nume": "Trompetă Bach Stradivarius 180S37",
       "categorie": "suflat",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 6800,
       "imagine": "/images/trumpet.jpg"
     },
@@ -68,7 +68,7 @@
       "id": 9,
       "nume": "Chitară Bas Ibanez SR300E",
       "categorie": "corzi",
-      "inStoc": true,
+      "epuizat": false,
       "pret": 1750,
       "imagine": "/images/guitar-bass.jpg"
     }

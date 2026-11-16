@@ -1711,3 +1711,185 @@ body {
   font-weight: 600;
   color: var(--text-heading);
 }
+
+/* ============================================================
+   Etapa 6 (completare): mesaje de încărcare și eroare
+   ============================================================ */
+:root {
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --error-bg: rgba(248, 113, 113, 0.12);
+    --error-border: rgba(248, 113, 113, 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --error-border: rgba(248, 113, 113, 0.45);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: rotire 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rotire {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 10px;
+  color: var(--mare);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.error-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.error-container .error {
+  flex: 1 1 280px;
+}
+
+.retry-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ============================================================
+   Etapa 7: formularul în stânga, catalogul în dreapta
+   ============================================================ */
+.main-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Cardurile încap câte două pe rând lângă formular */
+.main-container .instrument-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.form-panel {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.panel-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.25rem 0 1.25rem;
+}
+
+.instrument-form .error {
+  margin-bottom: 1rem;
+}
+
+/* Câmpul greșit, marcat prin aria-invalid */
+.instrument-form .form-input[aria-invalid="true"] {
+  border-color: var(--mare);
+  background-color: var(--error-bg);
+}
+
+.btn-form-submit {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-form-submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* Buton dezactivat cât timp se trimite */
+.btn-form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Pe ecrane înguste panourile stau unul sub altul */
+@media (max-width: 900px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+
+  .form-panel {
+    position: static;
+  }
+}
+
+/* Cardurile mai înguste de lângă formular: prețul și butoanele nu se rup pe rânduri */
+.main-container .product-price,
+.main-container .card-actions button {
+  white-space: nowrap;
+}
+
+.main-container .card-footer {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

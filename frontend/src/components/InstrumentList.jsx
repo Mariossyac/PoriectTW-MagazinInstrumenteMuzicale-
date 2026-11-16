@@ -4,7 +4,11 @@ import InstrumentCard from "./InstrumentCard.jsx";
 // Primește lista și funcțiile și le transmite fiecărui card
 export default function InstrumentList({ instrumente, onToggle, onDelete, onAddToCart }) {
   if (instrumente.length === 0) {
-    return <p className="empty">Nu există niciun instrument în catalog.</p>;
+    return (
+      <p className="empty" data-testid="empty">
+        Nu există niciun instrument în catalog.
+      </p>
+    );
   }
 
   return (

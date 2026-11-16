@@ -5,7 +5,8 @@
 - [x] Etapa 4: Componente
 - [x] Etapa 5: State local și evenimente
 - [x] Etapa 6: Date de la un mock API
-- [ ] Etapa 7: Formular și validare
+- [x] Etapa 7: Formular și validare
+- [ ] Etapa 8: Rutare și pagină de detaliu
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -78,3 +79,16 @@ Datele catalogului sunt servite dintr-un server REST simulat cu `json-server` di
 | **S6-R5** | `fetch` apare doar în `api.js`, iar adresa se citește din variabilă de mediu | [frontend/src/api.js](frontend/src/api.js), [frontend/.env.example](frontend/.env.example) | căutare după `fetch` |
 | **S6-R6** | README-ul conține secțiunea etapei, iar `ai-log/etapa-06.md` este completat | [README.md](README.md), [ai-log/etapa-06.md](ai-log/etapa-06.md) | citește fișierele |
 | **S6-R7** | Commit-ul „Stage 6: data from a mock API” este publicat pe GitHub | Istoricul Git | `git log` |
+
+## Etapa 7: Formular și validare
+Instrumentele noi se adaugă direct din pagină, prin formularul `InstrumentForm` (coloana din stânga). Formularul este controlat (fiecare câmp are `value` și `onChange`), validează datele înainte de trimitere și afișează mesajul de eroare în pagină, nu cu `alert`:
+- **Nume** obligatoriu, între 3 și 100 de caractere;
+- **Categorie** din lista derulantă (corzi, clape, percuție, suflat);
+- **Preț** obligatoriu, număr între 1 și 100.000 RON (validarea suplimentară a temei).
+
+Toate modificările trec întâi prin API și abia apoi ajung pe ecran, cu obiectul întors de server:
+- adăugare: `POST /instrumente` (id-ul este generat de json-server);
+- marcare stoc epuizat: `PATCH /instrumente/:id` cu `{ epuizat }`;
+- ștergere: `DELETE /instrumente/:id`.
+
+Cererile folosesc funcția comună `request` din `api.js`. Butonul de trimitere este dezactivat cât timp se salvează, iar câmpurile se golesc doar dacă salvarea a reușit. Starea de stoc a fost redenumită din `inStoc` în `epuizat` (checkbox bifat = stoc epuizat), iar fișierul `tw.json` și atributele `data-testid` pregătesc aplicația pentru verificarea automată.
