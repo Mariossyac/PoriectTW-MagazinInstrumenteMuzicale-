@@ -1,121 +1,273 @@
-/* Hero Banner Magazin */
+/* ============================================================
+   Hero retro: apus de soare din anii '70, desenat din arcuri CSS
+   ============================================================ */
 .hero-banner {
-  background: linear-gradient(135deg, #1e1b2e 0%, #2a223e 50%, #151322 100%);
-  color: #ffffff;
-  padding: 3.5rem 2rem;
-  text-align: center;
   position: relative;
   overflow: hidden;
-  border-bottom: 3px solid var(--accent);
+  padding: 4.5rem 3.5rem 4rem;
+  background-color: var(--card-subtle);
+  color: var(--text);
+  border-bottom: 2px solid var(--ink);
 }
 
+/* Arcurile concentrice ale „soarelui” care apune în colțul din dreapta */
 .hero-banner::before {
   content: "";
   position: absolute;
-  top: -50%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+  right: -6%;
+  bottom: -55%;
+  width: min(62vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--mustar) 0 30%,
+    var(--card-subtle) 30% 34%,
+    var(--accent) 34% 48%,
+    var(--card-subtle) 48% 52%,
+    var(--maro) 52% 66%,
+    var(--card-subtle) 66% 70%,
+    var(--maslin) 70% 84%,
+    transparent 84%
+  );
+  pointer-events: none;
+}
+
+/* Linii orizontale peste soare, ca pe afișele de epocă */
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  right: -6%;
+  bottom: 0;
+  width: min(62vw, 720px);
+  height: 45%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 14px,
+    var(--card-subtle) 14px 20px
+  );
   pointer-events: none;
 }
 
 .hero-content {
-  max-width: 750px;
-  margin: 0 auto;
+  max-width: 620px;
   position: relative;
   z-index: 2;
 }
 
 .hero-pill {
   display: inline-block;
-  background: rgba(245, 158, 11, 0.2);
-  border: 1px solid var(--accent);
-  color: #fde68a;
-  padding: 0.25rem 0.85rem;
+  background: var(--mustar);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  padding: 0.25rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 0.85rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.1rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-2deg);
 }
 
 .hero-content h2 {
-  font-size: 2.3rem;
-  font-weight: 800;
-  margin-bottom: 0.75rem;
-  letter-spacing: -0.5px;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.02;
+  margin-bottom: 1rem;
+  color: var(--text-heading);
+  text-shadow: 3px 3px 0 var(--mustar);
+}
+
+.hero-accent {
+  display: block;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--ink);
 }
 
 .hero-content p {
-  font-size: 1.05rem;
-  color: #cbd5e1;
+  font-size: 1.08rem;
+  color: var(--text);
   line-height: 1.6;
+  max-width: 520px;
 }
 
-/* Container Principal al Magazinului */
-.main-container {
-  max-width: 1240px;
-  width: 100%;
-  margin: 2.5rem auto;
-  padding: 0 1.75rem;
-  
-}
-
-.main-container {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-  align-items: start;
-}
-
+/* Statistica stocului, ca o etichetă de preț */
 .header-stats {
-  font-size: 0.88rem;
-  color: var(--muted);
-  font-weight: 500;
-  background-color: var(--bg);
-  padding: 0.35rem 0.95rem;
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  background-color: var(--card);
+  padding: 0.5rem 1.1rem;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+  border: 2px dashed var(--maro);
 }
 
 .stat-highlight {
+  font-family: var(--font-display);
   color: var(--accent);
-  font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+}
+
+/* ============================================================
+   Containerul principal: formular pliabil + catalog pe toată lățimea
+   ============================================================ */
+.main-container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 2.5rem auto 3.5rem;
+  padding: 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
 .store-section {
   background: transparent;
 }
 
-.catalog-header {
+/* Panoul formularului: carton crem cu contur gros */
+.form-panel {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.form-panel-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  font-size: 1.45rem;
+  color: var(--text-heading);
+}
+
+.panel-subtitle {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.form-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--mustar);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-toggle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.form-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.form-toggle-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--mustar);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.form-body {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--border);
+  animation: deschidere 0.25s ease;
+}
+
+.form-body[hidden] {
+  display: none;
+}
+
+@keyframes deschidere {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pe lățime mare, câmpurile formularului stau pe 3 coloane */
+@media (min-width: 900px) {
+  .form-body form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+
+  /* Descrierea (al 5-lea câmp) și poza (al 6-lea) ocupă câte 2 coloane */
+  .form-body form > :global(.form-group):nth-of-type(5) {
+    grid-column: span 2;
+  }
+
+  .form-body form > :global(.form-group):nth-of-type(6) {
+    grid-column: span 2;
+  }
+
+  .form-body form > :global(.error) {
+    grid-column: 1 / -1;
+  }
+
+  .form-body form > button[type="submit"] {
+    align-self: end;
+    margin-bottom: 1rem;
+  }
+}
+
+/* ============================================================
+   Antetul catalogului și filtrele
+   ============================================================ */
+.catalog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.25rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px dashed var(--border);
   flex-wrap: wrap;
   gap: 1.25rem;
 }
 
 .section-title {
-  font-size: 1.65rem;
-  font-weight: 800;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
   color: var(--text-heading);
 }
 
 .section-subtitle {
   font-size: 0.9rem;
   color: var(--muted);
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
 }
 
-/* Bara de Filtrare */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -124,11 +276,11 @@
 }
 
 .filter-label {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--maro);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.16em;
 }
 
 .filter-buttons {
@@ -138,72 +290,55 @@
 }
 
 .filter-btn {
-  padding: 0.45rem 1rem;
+  padding: 0.4rem 0.95rem;
   font-size: 0.85rem;
-  font-family: inherit;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 800;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--ink);
   background-color: var(--card);
-  color: var(--text);
+  color: var(--text-heading);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
 .filter-btn:hover {
-  border-color: var(--accent);
   background-color: var(--accent-soft);
-  color: var(--accent);
-  transform: translateY(-1px);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .filter-btn.active {
   background-color: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-  font-weight: 700;
-  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+  color: #fffaf0;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .filter-count {
   font-size: 0.75rem;
-  opacity: 0.9;
-}
-
-.form-panel {
-  position: sticky;
-  top: 1.5rem;
-}
-
-.panel-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--text-heading);
-}
-
-.panel-subtitle {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin: 0.25rem 0 1.25rem;
-}
-
-@media (max-width: 900px) {
-  .main-container {
-    grid-template-columns: 1fr;
-  }
-
-  .form-panel {
-    position: static;
-  }
+  opacity: 0.85;
 }
 
 @media (max-width: 768px) {
-  .hero-content h2 {
-    font-size: 1.8rem;
+  .hero-banner {
+    padding: 3rem 1rem 3.5rem;
+  }
+
+  .hero-banner::before,
+  .hero-banner::after {
+    width: 95vw;
+    right: -45%;
+    opacity: 0.55;
+  }
+
+  .main-container {
+    padding: 0 1rem;
+    margin-top: 1.75rem;
   }
 
   .catalog-header {
@@ -212,12 +347,8 @@
   }
 }
 
-/* Statistica stocului, afișată acum în hero (antetul e comun tuturor paginilor) */
-.hero-content .header-stats {
-  display: inline-block;
-  margin-top: 1.25rem;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #cbd5e1;
-  box-shadow: none;
+@media (prefers-reduced-motion: reduce) {
+  .form-body {
+    animation: none;
+  }
 }

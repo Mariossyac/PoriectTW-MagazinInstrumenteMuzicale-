@@ -1,60 +1,90 @@
 /* Stiluri globale: variabile de culoare, elemente de bază și clase comune.
-   Stilurile de componentă stau în fișiere *.module.css, lângă componente. */
+   Stilurile de componentă stau în fișiere *.module.css, lângă componente.
+   Redesign: stil retro anii '70 (vinil, lemn, crem, portocaliu ars, muștar). */
 
-/* Variabile CSS pentru tema luminoasă (implicit) */
+/* Variabile CSS pentru tema luminoasă (implicit): hârtie crem și cerneală maro */
 :root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --card-subtle: #f1f5f9;
-  --text: #1e293b;
-  --text-heading: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
-  --accent-soft: rgba(245, 158, 11, 0.12);
-  --mare: #ef4444; /* culoare acțiune de ștergere / pericol */
-  --mare-soft: rgba(239, 68, 68, 0.1);
-  --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.06), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
-  --shadow-hover: 0 12px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 10px -4px rgba(0, 0, 0, 0.06);
+  --font-display: 'Righteous', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --bg: #f4e9d4;
+  --card: #fbf4e6;
+  --card-subtle: #efe1c6;
+  --text: #3b2418;
+  --text-heading: #2a170e;
+  --muted: #7a5e4a;
+  --border: #dcc7a4;
+  --accent: #bf5317; /* portocaliu ars */
+  --accent-hover: #a3441a;
+  --accent-soft: rgba(191, 83, 23, 0.12);
+  --mustar: #e0a526;
+  --maslin: #6b7b3a;
+  --maro: #7a3e1d;
+  --ink: #2a170e; /* contururi groase și umbre „tipărite” */
+  --polaroid: #fffdf7;
+  --mare: #b23a2b; /* culoare acțiune de ștergere / pericol */
+  --mare-soft: rgba(178, 58, 43, 0.1);
+  --shadow: 0 4px 14px -2px rgba(74, 40, 18, 0.12), 0 2px 5px -2px rgba(74, 40, 18, 0.08);
+  --shadow-hover: 0 14px 26px -6px rgba(74, 40, 18, 0.22), 0 4px 10px -4px rgba(74, 40, 18, 0.1);
+  --shadow-retro: 3px 3px 0 var(--ink);
+  --grain-opacity: 0.07;
+  /* Dungile curbe din anii '70 */
+  --stripes: linear-gradient(
+    to bottom,
+    var(--accent) 0 33.3%,
+    var(--mustar) 33.3% 66.6%,
+    var(--maro) 66.6% 100%
+  );
 }
 
-/* Tema sistemului, dacă utilizatorul nu a ales explicit tema luminoasă */
+/* Tema sistemului, dacă utilizatorul nu a ales explicit tema luminoasă: maro-ciocolată */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1117;
-    --card: #181b24;
-    --card-subtle: #222634;
-    --text: #e2e8f0;
-    --text-heading: #f8fafc;
-    --muted: #94a3b8;
-    --border: #2e3446;
-    --accent: #f59e0b;
-    --accent-hover: #fbbf24;
-    --accent-soft: rgba(245, 158, 11, 0.2);
-    --mare: #f87171;
-    --mare-soft: rgba(248, 113, 113, 0.15);
-    --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.35);
-    --shadow-hover: 0 12px 28px -3px rgba(0, 0, 0, 0.5);
+    --bg: #21150f;
+    --card: #2e1f17;
+    --card-subtle: #3a281d;
+    --text: #f1e3c8;
+    --text-heading: #fbf1de;
+    --muted: #bfa488;
+    --border: #4a3426;
+    --accent: #e8792f;
+    --accent-hover: #f29a52;
+    --accent-soft: rgba(232, 121, 47, 0.18);
+    --mustar: #e8b33c;
+    --maslin: #95a656;
+    --maro: #a65a2e;
+    --ink: #0f0805;
+    --polaroid: #f3e6cc;
+    --mare: #e06a55;
+    --mare-soft: rgba(224, 106, 85, 0.15);
+    --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 14px 28px -4px rgba(0, 0, 0, 0.55);
+    --grain-opacity: 0.05;
   }
 }
 
 /* Etapa 5: tema aleasă din buton are prioritate față de cea a sistemului */
 :root[data-theme="dark"] {
-  --bg: #0f1117;
-  --card: #181b24;
-  --card-subtle: #222634;
-  --text: #e2e8f0;
-  --text-heading: #f8fafc;
-  --muted: #94a3b8;
-  --border: #2e3446;
-  --accent: #f59e0b;
-  --accent-hover: #fbbf24;
-  --accent-soft: rgba(245, 158, 11, 0.2);
-  --mare: #f87171;
-  --mare-soft: rgba(248, 113, 113, 0.15);
-  --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 12px 28px -3px rgba(0, 0, 0, 0.5);
+  --bg: #21150f;
+  --card: #2e1f17;
+  --card-subtle: #3a281d;
+  --text: #f1e3c8;
+  --text-heading: #fbf1de;
+  --muted: #bfa488;
+  --border: #4a3426;
+  --accent: #e8792f;
+  --accent-hover: #f29a52;
+  --accent-soft: rgba(232, 121, 47, 0.18);
+  --mustar: #e8b33c;
+  --maslin: #95a656;
+  --maro: #a65a2e;
+  --ink: #0f0805;
+  --polaroid: #f3e6cc;
+  --mare: #e06a55;
+  --mare-soft: rgba(224, 106, 85, 0.15);
+  --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 14px 28px -4px rgba(0, 0, 0, 0.55);
+  --grain-opacity: 0.05;
 }
 
 * {
@@ -64,12 +94,35 @@
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  font-family: var(--font-body);
   background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  line-height: 1.5;
+  line-height: 1.55;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Textură discretă de hârtie peste toată pagina (nu prinde click-uri) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Righteous are o singură greutate */
+  letter-spacing: 0.01em;
+  color: var(--text-heading);
+}
+
+::selection {
+  background: var(--mustar);
+  color: var(--ink);
 }
 
 a {
@@ -85,30 +138,30 @@ a {
 .badge {
   display: inline-block;
   align-self: flex-start;
-  padding: 0.2rem 0.65rem;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #ffffff;
+  letter-spacing: 0.12em;
+  color: #fffaf0;
 }
 
-.badge-corzi { background-color: #e11d48; }
-.badge-clape { background-color: #d97706; }
-.badge-percutie { background-color: #059669; }
-.badge-suflat { background-color: #4f46e5; }
+.badge-corzi { background-color: #a8432a; }
+.badge-clape { background-color: #9c6b0e; }
+.badge-percutie { background-color: #5e6e2e; }
+.badge-suflat { background-color: #2f5d62; }
 
 /* Buton de Ștergere */
 .btn-danger {
-  border: 1px solid var(--border);
-  background: var(--card);
+  border: 2px solid var(--mare);
+  background: transparent;
   color: var(--mare);
-  border-radius: 8px;
+  border-radius: 999px;
   padding: 0.45rem 0.8rem;
   font-family: inherit;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -116,8 +169,8 @@ a {
 .btn-danger:hover {
   background: var(--mare);
   border-color: var(--mare);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  color: #fffaf0;
+  box-shadow: 0 2px 8px rgba(178, 58, 43, 0.3);
 }
 
 /* Mesaj pentru listă goală */
@@ -129,8 +182,8 @@ a {
   padding: 3rem 1rem;
   grid-column: 1 / -1;
   background-color: var(--card);
-  border: 1px dashed var(--border);
-  border-radius: 12px;
+  border: 2px dashed var(--border);
+  border-radius: 14px;
 }
 
 /* Câmpuri de formular comune (formularul de adăugare și checkout) */
@@ -148,8 +201,8 @@ a {
 }
 
 .form-label {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 800;
   color: var(--text-heading);
 }
 
@@ -161,9 +214,9 @@ a {
 .form-input, .form-textarea {
   width: 100%;
   padding: 0.65rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card-subtle);
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--bg);
   color: var(--text);
   font-family: inherit;
   font-size: 0.92rem;
@@ -201,20 +254,20 @@ a {
    Etapa 6 (completare): mesaje de încărcare și eroare
    ============================================================ */
 :root {
-  --error-bg: #fef2f2;
-  --error-border: #fca5a5;
+  --error-bg: #f8e0d6;
+  --error-border: #d9917f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --error-bg: rgba(248, 113, 113, 0.12);
-    --error-border: rgba(248, 113, 113, 0.45);
+    --error-bg: rgba(224, 106, 85, 0.12);
+    --error-border: rgba(224, 106, 85, 0.45);
   }
 }
 
 :root[data-theme="dark"] {
-  --error-bg: rgba(248, 113, 113, 0.12);
-  --error-border: rgba(248, 113, 113, 0.45);
+  --error-bg: rgba(224, 106, 85, 0.12);
+  --error-border: rgba(224, 106, 85, 0.45);
 }
 
 .info {
@@ -223,9 +276,10 @@ a {
   gap: 0.75rem;
   padding: 1.25rem 1.5rem;
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px dashed var(--border);
+  border-radius: 14px;
   color: var(--muted);
+  font-weight: 600;
 }
 
 .loading-spinner {
@@ -249,10 +303,10 @@ a {
   padding: 0.75rem 1rem;
   background: var(--error-bg);
   border: 1px solid var(--error-border);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--mare);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .error-container {
@@ -268,27 +322,29 @@ a {
 }
 
 .retry-btn {
-  padding: 0.6rem 1.1rem;
-  border-radius: 10px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-hover);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--mustar);
+  color: var(--ink);
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .retry-btn:hover {
-  background: var(--accent);
-  color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .panel {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 1.75rem;
 }
 
 @media (max-width: 768px) {

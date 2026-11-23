@@ -11,19 +11,27 @@
 .btn-form-submit {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: none;
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
   background: var(--accent);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
+  color: #fffaf0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
   cursor: pointer;
-  transition: background 0.2s ease;
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
 .btn-form-submit:hover:not(:disabled) {
   background: var(--accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-form-submit:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 /* Buton dezactivat cât timp se trimite */
@@ -41,12 +49,12 @@
 .form-file::file-selector-button {
   margin-right: 0.75rem;
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent-hover);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mustar);
+  color: var(--ink);
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -61,15 +69,17 @@
   width: 72px;
   height: 72px;
   object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  border-radius: 3px;
+  border: 5px solid var(--polaroid);
+  box-shadow: 0 4px 10px -4px rgba(42, 23, 14, 0.4);
+  transform: rotate(-2deg);
 }
 
 .btn-remove-image {
   padding: 0.4rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card);
+  border: 2px solid var(--mare);
+  border-radius: 999px;
+  background: transparent;
   color: var(--mare);
   font-family: inherit;
   font-size: 0.85rem;

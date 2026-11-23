@@ -4,17 +4,31 @@
   min-height: 100vh;
 }
 
-/* Header Magazin */
+/* ============================================================
+   Header retro: fundal crem, dungi anii '70 dedesubt
+   ============================================================ */
 .navbar {
-  position: relative;
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
-  padding: 1rem 3.5rem 0.85rem;
-  background-color: var(--card);
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  padding: 1rem 3.5rem 1.1rem;
+  background-color: var(--bg);
+  transition: background-color 0.25s ease;
   gap: 0.75rem;
   z-index: 10;
+  margin-bottom: 12px; /* loc pentru dungi */
+}
+
+/* Cele trei dungi (portocaliu, muștar, maro) sub antet */
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 12px;
+  background: var(--stripes);
 }
 
 .navbar-top-row {
@@ -28,14 +42,34 @@
 
 .brand-group {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Disc de vinil desenat din CSS, în fața logo-ului */
+.brand-group::before {
+  content: "";
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg) 0 8%, var(--accent) 9% 26%, transparent 27%),
+    repeating-radial-gradient(circle, var(--ink) 0 2px, #3a2418 2px 4px);
+  box-shadow: 0 0 0 2px var(--ink);
+  transition: transform 0.6s ease;
+}
+
+.brand-group:hover::before {
+  transform: rotate(200deg);
 }
 
 .logo {
-  font-size: 1.85rem;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
   color: var(--text-heading);
 }
 
@@ -44,17 +78,21 @@
 }
 
 .brand-tagline {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: var(--accent);
+  letter-spacing: 0.22em;
+  font-weight: 800;
+  color: var(--maro);
+  padding: 0.15rem 0.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  align-self: center;
 }
 
 .nav-controls {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin-left: auto;
   flex-wrap: wrap;
 }
@@ -65,29 +103,50 @@
   width: 100%;
 }
 
-/* Buton Coș în Navbar */
-.cart-toggle-btn {
+/* ============================================================
+   Butoane „chunky”: contur gros + umbră plină decalată
+   ============================================================ */
+.cart-toggle-btn,
+.orders-nav-btn,
+.theme-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1.1rem;
+  padding: 0.5rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--text-heading);
-  font-family: inherit;
+  border: 2px solid var(--ink);
+  font-family: var(--font-body);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.2s ease;
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  white-space: nowrap;
   position: relative;
 }
 
-.cart-toggle-btn:hover {
+.cart-toggle-btn:hover,
+.orders-nav-btn:hover,
+.theme-toggle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cart-toggle-btn:active,
+.orders-nav-btn:active,
+.theme-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Coșul: butonul principal, portocaliu */
+.cart-toggle-btn {
   background: var(--accent);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  color: #fffaf0;
+}
+
+.cart-toggle-btn:hover {
+  background: var(--accent-hover);
 }
 
 .cart-btn-icon {
@@ -95,105 +154,74 @@
 }
 
 .cart-badge-pill {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--mustar);
+  color: var(--ink);
   font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0.15rem 0.5rem;
+  font-weight: 900;
+  padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  min-width: 20px;
+  min-width: 22px;
   text-align: center;
+  border: 1.5px solid var(--ink);
 }
 
-.cart-toggle-btn:hover .cart-badge-pill {
-  background: #ffffff;
-  color: var(--accent-hover);
-}
-
-/* Butonul de comutare a temei */
-.theme-toggle {
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.theme-toggle:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
-}
-
+/* Comenzi: muștar */
 .orders-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: 24px;
-  background-color: var(--card-subtle);
-  border: 1px solid var(--border);
-  color: var(--text-heading);
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.orders-nav-btn:hover {
-  border-color: var(--accent);
-  background-color: var(--card);
-  transform: translateY(-1px);
+  background-color: var(--mustar);
+  color: var(--ink);
 }
 
 .orders-badge-pill {
-  background-color: var(--accent);
-  color: #1e293b;
+  background-color: var(--card);
+  color: var(--ink);
   font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.1rem 0.45rem;
-  border-radius: 12px;
+  font-weight: 900;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
 }
 
-/* Navigația dintre pagini (NavLink) */
+/* Tema: crem */
+.theme-toggle {
+  background: var(--card);
+  color: var(--text-heading);
+}
+
+/* ============================================================
+   Navigația dintre pagini (NavLink)
+   ============================================================ */
 .nav {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .link {
-  padding: 0.45rem 0.95rem;
+  position: relative;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
   color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .link:hover {
-  background: var(--accent-soft);
-  color: var(--accent-hover);
+  color: var(--accent);
 }
 
+/* Pagina curentă: subliniere ondulată, ca scrisă de mână */
 .active {
-  background: var(--accent);
-  color: #ffffff;
+  color: var(--accent);
+  text-decoration: underline wavy var(--mustar);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .active:hover {
-  background: var(--accent-hover);
-  color: #ffffff;
+  color: var(--accent-hover);
 }
 
 .logo-link {
@@ -206,28 +234,36 @@
   width: 100%;
 }
 
-/* Footer Magazin */
+/* ============================================================
+   Footer: dungi deasupra, fundal maro închis
+   ============================================================ */
 .store-footer {
+  position: relative;
   text-align: center;
-  padding: 2.5rem 1.5rem;
-  background-color: var(--card);
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.88rem;
+  padding: 2.5rem 1.5rem 2.25rem;
   margin-top: auto;
+  background-color: var(--ink);
+  color: #e9d8b8;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-top: 12px solid transparent;
+  border-image: var(--stripes) 1;
 }
 
-/* Toast Notificare Plasare Comanda */
+/* ============================================================
+   Toast notificare plasare comandă
+   ============================================================ */
 .order-toast {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
   z-index: 250;
   background-color: var(--card);
-  border: 1px solid var(--accent);
-  border-radius: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
   padding: 1.2rem 1.5rem;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  box-shadow: 5px 5px 0 var(--ink);
   display: flex;
   align-items: center;
   gap: 1.1rem;
@@ -252,8 +288,7 @@
 
 .order-toast-content h4 {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.05rem;
   color: var(--text-heading);
 }
 
@@ -266,7 +301,7 @@
 
 .order-number {
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .order-toast-close {
@@ -287,7 +322,28 @@
 
 @media (max-width: 768px) {
   .navbar {
-    padding: 1rem 1.5rem;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .navbar-top-row {
+    gap: 0.75rem;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .nav-controls {
+    margin-left: 0;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .cart-toggle-btn,
+  .orders-nav-btn,
+  .theme-toggle {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
   }
 
   .order-toast {
@@ -295,5 +351,14 @@
     right: 1rem;
     bottom: 1rem;
     max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-group::before,
+  .cart-toggle-btn,
+  .orders-nav-btn,
+  .theme-toggle {
+    transition: none;
   }
 }

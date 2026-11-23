@@ -1,118 +1,170 @@
-/* Pagina de detaliu a unui instrument */
+/* Pagina de detaliu a unui instrument: poză Polaroid mare + fișă de produs */
 .page {
   max-width: 1080px;
   width: 100%;
-  margin: 2rem auto 3rem;
+  margin: 2.25rem auto 3.5rem;
   padding: 0 1.75rem;
 }
 
+/* Link de întoarcere, ca un bilet rupt */
 .back {
-  display: inline-block;
-  margin-bottom: 1.25rem;
-  font-size: 0.92rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+  padding: 0.4rem 0.95rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
   text-decoration: none;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .back:hover {
-  text-decoration: underline;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--accent);
 }
 
 .page :global(.panel) .back {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
 }
 
 .detail {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: start;
+  padding: 2.25rem;
 }
 
+/* Poza mare: ramă Polaroid ușor înclinată, cu bandă adezivă */
 .image-wrap {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--card-subtle);
-  aspect-ratio: 4 / 3;
+  position: relative;
+  padding: 14px 14px 54px;
+  background: #fffdf7;
+  border-radius: 3px;
+  box-shadow: 0 14px 28px -10px rgba(42, 23, 14, 0.45);
+  transform: rotate(-1.8deg);
+  transition: transform 0.3s ease;
 }
 
-.image {
+.image-wrap:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.image-wrap::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(224, 165, 38, 0.55);
+  z-index: 1;
+}
+
+.image,
+.placeholder {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  aspect-ratio: 1 / 1;
   display: block;
 }
 
+.image {
+  object-fit: cover;
+  filter: sepia(0.12) saturate(1.05);
+}
+
 .image-epuizat {
-  filter: grayscale(85%) contrast(90%);
+  filter: sepia(0.85) grayscale(0.35) contrast(0.9);
 }
 
 .placeholder {
-  width: 100%;
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 5rem;
+  background: repeating-radial-gradient(circle, #3a2418 0 3px, #2a170e 3px 6px);
 }
 
 .info {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .title {
-  font-size: 1.9rem;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.08;
   color: var(--text-heading);
+  text-shadow: 2px 2px 0 var(--mustar);
 }
 
 .done {
   text-decoration: line-through;
+  text-decoration-color: var(--mare);
   color: var(--muted);
+  text-shadow: none;
 }
 
 .brand {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--muted);
+  letter-spacing: 0.18em;
+  color: var(--maro);
 }
 
+/* Prețul pe un sticker muștar */
 .price {
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: var(--text-heading);
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--mustar);
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow-retro);
+  transform: rotate(-2deg);
 }
 
 .currency {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--ink);
 }
 
 .descriere {
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .fields {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0.5rem 1.25rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  gap: 0.6rem 1.25rem;
+  padding: 1.1rem 0;
+  border-top: 2px dashed var(--border);
+  border-bottom: 2px dashed var(--border);
   font-size: 0.92rem;
 }
 
 .fields dt {
-  font-weight: 600;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--muted);
+  padding-top: 0.1rem;
 }
 
 .fields dd {
@@ -120,37 +172,45 @@
 }
 
 .in-stoc {
-  color: #059669;
-  font-weight: 700;
+  color: var(--maslin);
+  font-weight: 800;
 }
 
 .epuizat {
   color: var(--mare);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .btn-cart {
   align-self: flex-start;
+  margin-top: 0.4rem;
   padding: 0.85rem 1.75rem;
-  border: none;
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
   background: var(--accent);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 800;
+  color: #fffaf0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
-  transition: all 0.2s ease;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
 .btn-cart:hover:not(:disabled) {
   background: var(--accent-hover);
-  transform: translateY(-1px);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.btn-cart:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .btn-cart:disabled {
-  background: var(--border);
+  background: var(--card-subtle);
+  border-color: var(--border);
   color: var(--muted);
   box-shadow: none;
   cursor: not-allowed;
@@ -159,14 +219,25 @@
 @media (max-width: 800px) {
   .detail {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 2rem;
+    padding: 1.5rem;
+  }
+
+  .image-wrap {
+    max-width: 420px;
+    width: 100%;
+    margin: 0.5rem auto 0;
   }
 
   .page {
     padding: 0 1rem;
   }
+}
 
-  .title {
-    font-size: 1.5rem;
+@media (prefers-reduced-motion: reduce) {
+  .image-wrap,
+  .back,
+  .btn-cart {
+    transition: none;
   }
 }

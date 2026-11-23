@@ -22,6 +22,8 @@ export default function InstrumentePage() {
   const [error, setError] = useState(null);
   const [reloadTrigger, setReloadTrigger] = useState(0);
   const [categorieSelectata, setCategorieSelectata] = useState("toate");
+  // Formularul pliabil: pornește închis; rămâne montat (nu-și pierde datele), doar se ascunde.
+  const [formDeschis, setFormDeschis] = useState(false);
 
   // Încărcarea datelor la montare (și la reîncercare manuală)
   useEffect(() => {
@@ -97,7 +99,9 @@ export default function InstrumentePage() {
       <section className={styles.heroBanner}>
         <div className={styles.heroContent}>
           <span className={styles.heroPill}>Colecția Nouă 2026</span>
-          <h2>Sunetul prinde viață</h2>
+          <h2>
+            Sunetul <span className={styles.heroAccent}>prinde viață</span>
+          </h2>
           <p>
             Explorează instrumente muzicale profesionale atent selectate. Adaugă-le în coș și
             verifică disponibilitatea în timp real.
@@ -110,15 +114,33 @@ export default function InstrumentePage() {
         </div>
       </section>
 
-      {/* Formularul în stânga, catalogul în dreapta */}
+      {/* Formularul pliabil deasupra, catalogul pe toată lățimea */}
       <div className={styles.mainContainer}>
-        <aside className={`panel ${styles.formPanel}`}>
-          <h2 className={styles.panelTitle}>Adaugă instrument</h2>
-          <p className={styles.panelSubtitle}>
-            Produsul apare în catalog după ce serverul confirmă salvarea.
-          </p>
-          <InstrumentForm onAdd={handleAdd} />
-        </aside>
+        <section className={`panel ${styles.formPanel}`}>
+          <div className={styles.formPanelHeader}>
+            <div>
+              <h2 className={styles.panelTitle}>Adaugă instrument</h2>
+              <p className={styles.panelSubtitle}>
+                Produsul apare în catalog după ce serverul confirmă salvarea.
+              </p>
+            </div>
+            <button
+              type="button"
+              className={styles.formToggle}
+              onClick={() => setFormDeschis((prev) => !prev)}
+              aria-expanded={formDeschis}
+              aria-controls="panou-formular"
+            >
+              <span className={styles.formToggleIcon} aria-hidden="true">
+                {formDeschis ? "−" : "+"}
+              </span>
+              {formDeschis ? "Ascunde formularul" : "Adaugă instrument"}
+            </button>
+          </div>
+          <div id="panou-formular" className={styles.formBody} hidden={!formDeschis}>
+            <InstrumentForm onAdd={handleAdd} />
+          </div>
+        </section>
 
         <section>
           <div className={styles.catalogHeader}>

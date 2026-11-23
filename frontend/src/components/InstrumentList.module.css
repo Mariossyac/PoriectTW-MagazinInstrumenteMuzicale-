@@ -1,13 +1,16 @@
-/* GRID-ul de PRODUSE */
+/* Grila de poze Polaroid: spațiu generos ca înclinările să nu se suprapună */
 .instrument-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2.5rem 2rem;
+  padding: 0.75rem 0.25rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 560px) {
   .instrument-list {
     grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 0.75rem 0.5rem;
   }
 }

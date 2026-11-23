@@ -1,34 +1,74 @@
-/* Cardul de produs */
+/* ============================================================
+   Cardul de produs: poză Polaroid veche, ușor înclinată
+   ============================================================ */
 .instrument-card {
+  /* Poza e mereu pe hârtie deschisă, deci textul rămâne închis și în dark mode */
+  --text: #3b2418;
+  --text-heading: #2a170e;
+  --muted: #7a5e4a;
+  --border: #e3d3b5;
+  --card: var(--polaroid);
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+  padding: 12px 12px 0;
+  background-color: var(--polaroid);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 10px 22px -8px rgba(42, 23, 14, 0.35);
+  transform: rotate(var(--inclinare, -1.2deg));
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
 }
 
-.instrument-card:hover:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(245, 158, 11, 0.35);
+/* Înclinări diferite, ca niște poze aruncate pe masă */
+.instrument-card:nth-child(3n + 2) {
+  --inclinare: 1.4deg;
 }
 
-/* Când este bifat / stoc epuizat (.done conform cerințelor etapei) */
+.instrument-card:nth-child(3n) {
+  --inclinare: -0.5deg;
+}
+
+.instrument-card:nth-child(4n) {
+  --inclinare: 0.8deg;
+}
+
+/* Bandă adezivă în partea de sus */
+.instrument-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(224, 165, 38, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+.instrument-card:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.06);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 22px 34px -12px rgba(42, 23, 14, 0.45);
+  z-index: 3;
+}
+
+/* Stoc epuizat (.done conform cerințelor etapei): poză decolorată, sepia */
 .instrument-card.done.done {
-  opacity: 0.75;
-  background-color: var(--card-subtle);
-  border-color: var(--border);
+  filter: saturate(0.6);
 }
 
 .instrument-card.done .product-img {
-  filter: grayscale(85%) contrast(90%);
+  filter: sepia(0.85) grayscale(0.35) contrast(0.9) brightness(0.95);
 }
 
 .instrument-card.done .product-name {
   text-decoration: line-through;
+  text-decoration-color: var(--mare);
   color: var(--muted);
 }
 
@@ -37,24 +77,38 @@
   text-decoration: line-through;
 }
 
-/* Zona de imagine */
+/* ============================================================
+   Zona de imagine: pătrată, ca la Polaroid
+   ============================================================ */
 .card-image-wrap {
   position: relative;
   width: 100%;
-  height: 200px;
-  background-color: #e2e8f0;
+  aspect-ratio: 1 / 1;
+  background-color: #2a170e;
   overflow: hidden;
+}
+
+/* Vignetă caldă peste fotografie, efect de film vechi */
+.card-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(42, 23, 14, 0.35) 100%),
+    linear-gradient(rgba(224, 165, 38, 0.08), rgba(191, 83, 23, 0.1));
 }
 
 .product-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: sepia(0.12) saturate(1.05);
+  transition: transform 0.4s ease, filter 0.3s ease;
 }
 
 .instrument-card:hover .product-img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .product-img-placeholder {
@@ -63,58 +117,60 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
-  background-color: var(--card-subtle);
+  font-size: 3.2rem;
+  background:
+    repeating-radial-gradient(circle, #3a2418 0 3px, #2a170e 3px 6px);
 }
 
-/* Status Badge pe imagine */
+/* Starea stocului: sticker rotund lipit pe poză */
 .status {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  letter-spacing: 0.3px;
+  border: 2px solid #2a170e;
+  box-shadow: 2px 2px 0 #2a170e;
+  transform: rotate(4deg);
 }
 
 .status-activ {
-  color: #065f46;
-  background-color: rgba(236, 253, 245, 0.95);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #2a170e;
+  background-color: #b9c784;
 }
 
 .status-epuizat {
-  color: #991b1b;
-  background-color: rgba(254, 242, 242, 0.95);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fffaf0;
+  background-color: #b23a2b;
 }
 
-/* Corpul Cardului */
+/* ============================================================
+   Marginea albă de jos a pozei: titlu, preț, acțiuni
+   ============================================================ */
 .card-body {
-  padding: 1.35rem;
+  padding: 1rem 0.35rem 1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
   justify-content: space-between;
 }
 
-/* Checkbox-ul controlat și Titlul */
 .instrument-main {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  cursor: pointer;
-  margin-bottom: 1.25rem;
+  gap: 10px;
+  margin-bottom: 1rem;
 }
 
 .instrument-main input[type="checkbox"] {
-  width: 19px;
-  height: 19px;
-  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
   accent-color: var(--accent);
   cursor: pointer;
   flex-shrink: 0;
@@ -123,97 +179,125 @@
 .card-info {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .product-name {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
   color: var(--text-heading);
-  line-height: 1.35;
-  transition: color 0.2s ease;
+  line-height: 1.25;
 }
 
-/* Footer Card: Preț + Buton Ștergere */
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  margin-top: auto;
-}
-
-.product-price {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--text-heading);
-}
-
-.product-price .currency {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-left: 2px;
-}
-
-/* Acțiuni Card: În coș + Șterge */
-.card-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.btn-add-cart {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
-}
-
-.btn-add-cart:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
-}
-
-.btn-add-cart:disabled {
-  background: var(--border);
-  border-color: var(--border);
-  color: var(--muted);
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-/* Titlul cardului este link către pagina de detaliu */
 .product-link {
   color: inherit;
   text-decoration: none;
 }
 
 .product-link:hover {
-  color: var(--accent);
-  text-decoration: underline;
+  color: #bf5317;
+  text-decoration: underline wavy #e0a526;
+  text-underline-offset: 4px;
 }
 
-/* Cardurile mai înguste de lângă formular: prețul și butoanele nu se rup pe rânduri */
-.product-price,
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1.5px dashed var(--border);
+  margin-top: auto;
+}
+
+/* Prețul, ca scris cu markerul pe poză */
+.product-price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-heading);
+  white-space: nowrap;
+}
+
+.product-price .currency {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #bf5317;
+  margin-left: 3px;
+  letter-spacing: 0.06em;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .card-actions button {
   white-space: nowrap;
 }
 
-.card-footer {
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.btn-add-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 2px solid #2a170e;
+  background: #bf5317;
+  color: #fffaf0;
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #2a170e;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-add-cart:hover:not(:disabled) {
+  background: #a3441a;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #2a170e;
+}
+
+.btn-add-cart:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #2a170e;
+}
+
+.btn-add-cart:disabled {
+  background: #e3d3b5;
+  border-color: #b9a589;
+  color: #7a5e4a;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Butonul global de ștergere, adaptat cardului */
+.card-actions :global(.btn-danger) {
+  border-radius: 999px;
+  border: 2px solid #b23a2b;
+  background: transparent;
+  color: #b23a2b;
+  padding: 0.38rem 0.75rem;
+  font-weight: 800;
+}
+
+.card-actions :global(.btn-danger):hover {
+  background: #b23a2b;
+  color: #fffaf0;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument-card,
+  .product-img {
+    transition: none;
+  }
+
+  .instrument-card:hover {
+    transform: rotate(var(--inclinare, -1.2deg));
+  }
 }
