@@ -239,3 +239,17 @@ curl -s -w ' -> %{http_code}\n' "http://localhost:3001/instrumente/1%20OR%201=1"
 docker compose exec db mariadb -u armonico -p armonico -t -e "SELECT i.id, i.nume, i.epuizat, b.nume AS marca FROM instrumente i LEFT JOIN branduri b ON b.id = i.brand_id"
 ```
 Rezultat așteptat: 200, 400 („Marca nu există”), 201 (titlul este salvat ca text, tabela rămâne), 400 („Id invalid”).
+
+### Tabel de verificare - Etapa 10
+
+| ID | Cerință | Unde (permalink) | Cum se verifică |
+| :--- | :--- | :--- | :--- |
+| **S10-R1** | tabele cu chei primare și chei străine | [database/schema.sql#L21-L84](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/database/schema.sql#L21-L84) | citește; `SHOW TABLES` |
+| **S10-R2** | datele rămân după repornirea serverului și a containerului | [docker-compose.yml#L18-L31 (volum)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/docker-compose.yml#L18-L31) | repornește, reîncarcă |
+| **S10-R3** | lista afișează numele mărcii, adus prin JOIN | [routes/instrumente.js#L12-L18 (SELECT_INSTRUMENT)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/backend/src/routes/instrumente.js#L12-L18) | deschide catalogul |
+| **S10-R4** | adăugare, editare, bifare, ștergere din interfață | [InstrumentDetaliuPage.jsx#L47-L130](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/frontend/src/pages/InstrumentDetaliuPage.jsx#L47-L130), [InstrumentePage.jsx#L73](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/frontend/src/pages/InstrumentePage.jsx#L73) | încearcă fiecare |
+| **S10-R5** | niciun SQL construit din valori de la client | [routes/instrumente.js](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/backend/src/routes/instrumente.js), [routes/comenzi.js](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/backend/src/routes/comenzi.js) (toate cu `?`) | caută `${` în interogări |
+| **S10-R6** | `.env` nu este pe GitHub, aplicația nu folosește `root` | [.gitignore](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/.gitignore), [backend/.env.example](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/backend/.env.example) | lista de fișiere din repo |
+| **S10-R7** | `up -d` pornește baza, `down -v` o resetează | [docker-compose.yml](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/docker-compose.yml), [database/Dockerfile](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/database/Dockerfile) | rulează ambele |
+| **S10-R8** | secțiunea Etapa 10 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-10.md](ai-log/etapa-10.md) | citește |
+| **S10-R9** | commit-ul „Stage 10” publicat pe GitHub | [Commit Stage 10](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/bc22451) | istoricul de commit-uri |
