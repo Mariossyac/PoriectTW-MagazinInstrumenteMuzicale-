@@ -7,6 +7,7 @@ import InstrumentForm from "../components/InstrumentForm.jsx";
 import {
   createInstrument,
   deleteInstrument,
+  fetchBranduri,
   fetchInstrumente,
   updateInstrument
 } from "../api.js";
@@ -18,6 +19,7 @@ export default function InstrumentePage() {
   const { onAddToCart, onScoateDinCos } = useOutletContext();
 
   const [instrumente, setInstrumente] = useState([]);
+  const [branduri, setBranduri] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [reloadTrigger, setReloadTrigger] = useState(0);
@@ -33,8 +35,15 @@ export default function InstrumentePage() {
       try {
         setLoading(true);
         setError(null);
-        const data = await fetchInstrumente();
-        if (!ignore) setInstrumente(data);
+        // cele două cereri pleacă în paralel
+        const [dateInstrumente, dateBranduri] = await Promise.all([
+          fetchInstrumente(),
+          fetchBranduri()
+        ]);
+        if (!ignore) {
+          setInstrumente(dateInstrumente);
+          setBranduri(dateBranduri);
+        }
       } catch (err) {
         if (!ignore) {
           setError(`Nu am putut încărca datele: ${err.message}. Rulează backend-ul (cd backend && npm run dev)?`);
@@ -58,7 +67,7 @@ export default function InstrumentePage() {
   // Nu prinde eroarea: o lasă să ajungă în formular, care o afișează lângă câmpuri.
   async function handleAdd(instrument) {
     const creat = await createInstrument(instrument); // serverul întoarce elementul cu id
-    setInstrumente((prev) => [...prev, creat]);
+    setInstrumente((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function handleToggle(id) {
@@ -138,7 +147,7 @@ export default function InstrumentePage() {
             </button>
           </div>
           <div id="panou-formular" className={styles.formBody} hidden={!formDeschis}>
-            <InstrumentForm onAdd={handleAdd} />
+            <InstrumentForm branduri={branduri} onSubmit={handleAdd} />
           </div>
         </section>
 

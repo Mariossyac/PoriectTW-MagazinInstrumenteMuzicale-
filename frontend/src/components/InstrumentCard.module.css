@@ -301,3 +301,23 @@
     transform: rotate(var(--inclinare, -1.2deg));
   }
 }
+
+/* Etapa 10: eticheta mărcii, lângă badge-ul de categorie */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--maro);
+}

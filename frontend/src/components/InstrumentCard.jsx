@@ -43,9 +43,17 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
             data-testid="item-toggle"
           />
           <div className={styles.cardInfo}>
-            <span className={`badge badge-${instrument.categorie}`}>
-              {ETICHETE_CATEGORIE[instrument.categorie] || instrument.categorie}
-            </span>
+            <div className={styles.tags}>
+              <span className={`badge badge-${instrument.categorie}`}>
+                {ETICHETE_CATEGORIE[instrument.categorie] || instrument.categorie}
+              </span>
+              {/* Etapa 10: numele mărcii vine din tabela branduri, prin JOIN */}
+              {instrument.brand_nume && (
+                <span className={styles.brand} data-testid="item-brand">
+                  {instrument.brand_nume}
+                </span>
+              )}
+            </div>
             <h3 className={styles.productName}>
               <Link
                 to={`/instrumente/${instrument.id}`}

@@ -216,6 +216,75 @@
   cursor: not-allowed;
 }
 
+/* Etapa 10: butoanele de modificare și ștergere */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--border);
+}
+
+.btn-edit {
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mustar);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-edit:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Etapa 10: modul de editare, cu același formular ca la adăugare */
+.edit-panel {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+}
+
+.edit-title {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+}
+
+.edit-subtitle {
+  margin: 0.3rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cancel {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  border-color: var(--ink);
+  background: var(--card-subtle);
+}
+
+button.back {
+  cursor: pointer;
+  font-family: inherit;
+}
+
 @media (max-width: 800px) {
   .detail {
     grid-template-columns: 1fr;

@@ -4,6 +4,7 @@ import express from "express";
 import cors from "cors";
 import instrumenteRouter from "./routes/instrumente.js";
 import comenziRouter from "./routes/comenzi.js";
+import branduriRouter from "./routes/branduri.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.get("/health", (req, res) => {
 
 app.use("/instrumente", instrumenteRouter);
 app.use("/comenzi", comenziRouter);
+app.use("/branduri", branduriRouter);
 
 // Rută necunoscută
 app.use((req, res) => {
@@ -36,8 +38,12 @@ app.use((err, req, res, next) => {
   if (err.type === "entity.too.large") {
     return res.status(413).json({ error: "Datele trimise sunt prea mari (maximum 2 MB)" });
   }
-  console.error(err);
+  // Cheie străină invalidă, de exemplu brand_id inexistent
+  if (err.code === "ER_NO_REFERENCED_ROW_2") {
+    return res.status(400).json({ error: "Marca nu există" });
+  }
   const status = err.status || 500;
+  if (status === 500) console.error(err);
   res.status(status).json({ error: status === 500 ? "Eroare internă" : err.message });
 });
 

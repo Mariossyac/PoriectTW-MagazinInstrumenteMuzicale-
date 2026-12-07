@@ -43,6 +43,12 @@ export function deleteInstrument(id) {
   return request(`/instrumente/${id}`, { method: "DELETE" });
 }
 
+// --- Mărci (a doua tabelă, pentru select-ul din formular) ---
+
+export function fetchBranduri() {
+  return request("/branduri");
+}
+
 // --- Comenzi ---
 
 // Plasarea unei comenzi: se trimit doar datele de livrare și { id, cantitate };

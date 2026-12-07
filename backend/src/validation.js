@@ -7,7 +7,6 @@ export const PLATI = ["card", "ramburs"];
 
 const NUME_MAX = 100;
 const NUME_MIN = 3;
-const BRAND_MAX = 50;
 const DESCRIERE_MAX = 500;
 const PRET_MIN = 1;
 const PRET_MAX = 100000;
@@ -76,9 +75,14 @@ export function valideazaInstrument(body, { partial = false } = {}) {
     date.epuizat = false;
   }
 
-  if (!partial || body.brand !== undefined) {
-    const b = textOptional(body.brand, "brand", BRAND_MAX, erori);
-    if (b !== undefined) date.brand = b;
+  // null sau lipsă înseamnă fără marcă; existența mărcii o verifică cheia străină
+  if (!partial || body.brand_id !== undefined) {
+    const b = body.brand_id ?? null;
+    if (b !== null && (!Number.isInteger(b) || b <= 0)) {
+      erori.push("brand_id trebuie să fie un id valid sau null");
+    } else {
+      date.brand_id = b;
+    }
   }
 
   if (!partial || body.descriere !== undefined) {

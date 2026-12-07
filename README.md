@@ -8,7 +8,8 @@
 - [x] Etapa 7: Formular și validare
 - [x] Etapa 8: Rutare și pagină de detaliu
 - [x] Etapa 9: Server propriu cu Express
-- [ ] Etapa 10: MariaDB și CRUD complet
+- [x] Etapa 10: MariaDB și CRUD complet
+- [ ] Etapa 11: Autentificare cu JWT
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -158,7 +159,7 @@ Aplicația are acum mai multe pagini, cu **React Router** (`BrowserRouter` în `
 - **Poze:** limita `express.json` este 2 MB (o poză de 1 MB are ~1,4 MB în base64); se acceptă doar `data:image/jpeg|png|webp` sau o cale `/images/...`.
 - **Erori:** toate răspunsurile de eroare au forma `{ "error": "..." }`, iar `api.js` afișează mesajul primit (ex. „Instrumentul nu există”). JSON stricat → 400, corp prea mare → 413.
 
-### Cum se rulează
+### Cum se rulează (Etapa 9; din Etapa 10 vezi secțiunea de mai jos)
 ```bash
 cd backend && npm install && npm run dev     # terminal 1, port 3001
 cd frontend && npm install && npm run dev    # terminal 2, port 5173
@@ -192,3 +193,49 @@ Rezultat așteptat: 200, 201, 400, 200, 404, 204.
 | **S9-R5** | fără erori CORS în consola browserului | [app.js#L10-L12 (cors)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/src/app.js#L10-L12) | deschide consola |
 | **S9-R6** | secțiunea Etapa 9 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-09.md](ai-log/etapa-09.md) | citește |
 | **S9-R7** | commit-ul „Stage 9” publicat pe GitHub | [Commit Stage 9](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/38edffb) | istoricul de commit-uri |
+
+## Etapa 10: Persistență și CRUD complet (MariaDB)
+Datele stau acum într-o bază **MariaDB 11.4**, rulată în Docker (`docker-compose.yml`), și nu se mai pierd la repornire. Backendul folosește un pool de conexiuni (`backend/src/db.js`), interogări parametrizate peste tot și un `LEFT JOIN` care aduce numele mărcii la fiecare instrument. CRUD-ul este complet: modificarea se face din pagina de detaliu, cu același formular ca la adăugare.
+
+### Schema (`database/schema.sql`)
+| Tabelă | Ce conține | Legături |
+| :--- | :--- | :--- |
+| `users` | utilizatorii (demo în Etapa 10, autentificare în Etapa 11) | – |
+| `branduri` | mărcile (Yamaha, Fender, Roland...), `nume UNIQUE` | – |
+| `instrumente` | entitatea: `categorie ENUM('corzi','clape','percutie','suflat')`, `epuizat BOOLEAN`, preț, descriere, poză | `user_id` → `users` (`ON DELETE CASCADE`), `brand_id` → `branduri` (`ON DELETE SET NULL`) |
+| `comenzi` | datele de livrare, `plata ENUM('card','ramburs')`, totalul calculat de server | – |
+| `comanda_articole` | articolele unei comenzi, cu numele și prețul copiate la plasare | `comanda_id` → `comenzi` (`CASCADE`), `instrument_id` → `instrumente` (`SET NULL`) |
+
+- **Rute noi:** `GET /branduri` (select-ul din formular). Răspunsurile de la `/instrumente` conțin `brand_id` și `brand_nume` (prin JOIN) și `created_at`.
+- **Ordinea din catalog** o stabilește serverul: întâi instrumentele în stoc, apoi cele epuizate; cele mai noi primele.
+- **Cheie străină invalidă** (`brand_id` inexistent) → 400 „Marca nu există”, nu 500.
+- **Comenzile** se scriu într-o tranzacție (`beginTransaction` / `commit` / `rollback`), iar rândurile instrumentelor sunt blocate cu `SELECT ... FOR UPDATE` cât timp se verifică stocul. Ștergerea unui instrument nu strică istoricul comenzilor.
+- **Pagina de detaliu** are butoanele *Editează* (`detail-edit`) și *Șterge* (`detail-delete`, cu confirmare). La salvare se trimit cu `PATCH` doar câmpurile modificate; după ștergere se revine la catalog. Coșul se actualizează și el (preț nou, instrument devenit epuizat sau șters).
+- **Imaginea bazei** este `mariadb:11.4` cu o singură setare în plus (`database/Dockerfile`): clientul din container nu verifică certificatul TLS generat la prima pornire, altfel inițializarea eșua uneori cu „certificate is not yet valid” și `schema.sql` nu mai rula.
+- **Utilizatorul aplicației nu este `root`:** containerul creează utilizatorul `armonico`, cu parola din `.env`. Fișierele `.env` nu sunt pe Git, doar `.env.example`.
+
+### Cum se rulează
+```bash
+cp .env.example .env                  # în rădăcină, apoi se schimbă parolele
+docker compose up -d                  # pornește MariaDB și rulează schema.sql la prima pornire
+cd backend && cp .env.example .env    # aceleași DB_USER / DB_PASSWORD / DB_NAME / DB_PORT
+npm install && npm run dev            # terminal 1, port 3001 ("Conectat la MariaDB")
+cd frontend && npm install && npm run dev   # terminal 2, port 5173
+```
+| Comandă | Ce face |
+| :--- | :--- |
+| `docker compose ps` | arată dacă baza rulează și este `healthy` |
+| `docker compose down` | oprește containerul, datele rămân în volum |
+| `docker compose down -v` | șterge datele; la următorul `up -d` revin datele din `schema.sql` |
+
+### Testare cu curl (Git Bash)
+```bash
+curl -s -w ' -> %{http_code}\n' http://localhost:3001/branduri
+curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/instrumente \
+  -H "Content-Type: application/json" -d '{"nume":"Lab","categorie":"corzi","pret":5,"brand_id":99}'
+curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/instrumente \
+  -H "Content-Type: application/json" -d "{\"nume\":\"x'); DROP TABLE instrumente; --\",\"categorie\":\"corzi\",\"pret\":5}"
+curl -s -w ' -> %{http_code}\n' "http://localhost:3001/instrumente/1%20OR%201=1"
+docker compose exec db mariadb -u armonico -p armonico -t -e "SELECT i.id, i.nume, i.epuizat, b.nume AS marca FROM instrumente i LEFT JOIN branduri b ON b.id = i.brand_id"
+```
+Rezultat așteptat: 200, 400 („Marca nu există”), 201 (titlul este salvat ca text, tabela rămâne), 400 („Id invalid”).

@@ -81,6 +81,20 @@ export default function Layout() {
     setCos((prev) => prev.filter((item) => item.id !== id));
   }
 
+  // Etapa 10: după editarea unui instrument, coșul primește numele/prețul/poza noi;
+  // un instrument devenit epuizat iese din coș
+  function handleActualizeazaInCos(instrument) {
+    if (instrument.epuizat) {
+      handleStergeDinCos(instrument.id);
+      return;
+    }
+    setCos((prev) =>
+      prev.map((item) =>
+        item.id === instrument.id ? { ...instrument, cantitate: item.cantitate } : item
+      )
+    );
+  }
+
   function handleGolesteCos() {
     setCos([]);
   }
@@ -131,7 +145,8 @@ export default function Layout() {
   // Ce primesc paginile prin useOutletContext()
   const contextPagini = {
     onAddToCart: handleAdaugaInCos,
-    onScoateDinCos: handleStergeDinCos
+    onScoateDinCos: handleStergeDinCos,
+    onActualizeazaInCos: handleActualizeazaInCos
   };
 
   return (

@@ -91,3 +91,21 @@
   border-color: var(--mare);
   background: var(--mare-soft);
 }
+
+/* Etapa 10: rândul cu bifa „Stoc epuizat”, doar la editare */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}

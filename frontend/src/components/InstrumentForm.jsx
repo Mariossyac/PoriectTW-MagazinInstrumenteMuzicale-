@@ -4,7 +4,6 @@ import { CATEGORII } from "../constants.js";
 import styles from "./InstrumentForm.module.css";
 
 const NUME_MAX = 100;
-const BRAND_MAX = 50;
 const DESCRIERE_MAX = 500;
 const PRET_MIN = 1;
 const PRET_MAX = 100000;
@@ -21,14 +20,35 @@ function citesteImagine(fisier) {
   });
 }
 
-// Formular controlat: state-ul React este sursa de adevăr pentru câmpuri
-export default function InstrumentForm({ onAdd }) {
-  const [nume, setNume] = useState("");
-  const [categorie, setCategorie] = useState("corzi");
-  const [pret, setPret] = useState("");
-  const [brand, setBrand] = useState(""); // opțional
-  const [descriere, setDescriere] = useState(""); // opțional, apare pe pagina de detaliu
-  const [imagine, setImagine] = useState(null); // data URL sau null (opțional)
+// Valorile unui formular gol (adăugare)
+const GOL = {
+  nume: "",
+  categorie: "corzi",
+  pret: null,
+  brand_id: null,
+  descriere: null,
+  imagine: null,
+  epuizat: false
+};
+
+// Formular controlat: state-ul React este sursa de adevăr pentru câmpuri.
+// Etapa 10: folosit și la adăugare (catalog), și la editare (pagina de detaliu).
+export default function InstrumentForm({
+  branduri = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă instrumentul",
+  resetDupaSalvare = true,
+  arataStatus = false
+}) {
+  const [nume, setNume] = useState(initial.nume);
+  const [categorie, setCategorie] = useState(initial.categorie);
+  // Câmpurile de tip number lucrează cu text; se convertește la trimitere
+  const [pret, setPret] = useState(initial.pret === null ? "" : String(initial.pret));
+  const [brandId, setBrandId] = useState(initial.brand_id); // număr sau null (fără marcă)
+  const [descriere, setDescriere] = useState(initial.descriere ?? ""); // opțional
+  const [imagine, setImagine] = useState(initial.imagine); // cale, data URL sau null
+  const [epuizat, setEpuizat] = useState(initial.epuizat); // doar la editare
   const [eroare, setEroare] = useState("");
   const [campInvalid, setCampInvalid] = useState(null); // numele câmpului greșit sau null
   const [trimite, setTrimite] = useState(false);
@@ -92,9 +112,6 @@ export default function InstrumentForm({ onAdd }) {
       };
     }
 
-    if (brand.trim().length > BRAND_MAX) {
-      return { camp: "brand", mesaj: `Marca are maximum ${BRAND_MAX} de caractere.` };
-    }
     if (descriere.trim().length > DESCRIERE_MAX) {
       return { camp: "descriere", mesaj: `Descrierea are maximum ${DESCRIERE_MAX} de caractere.` };
     }
@@ -114,22 +131,25 @@ export default function InstrumentForm({ onAdd }) {
     setCampInvalid(null);
     setTrimite(true);
     try {
-      await onAdd({
+      await onSubmit({
         nume: nume.trim(),
         categorie,
         pret: Number(pret),
-        epuizat: false,
+        brand_id: brandId,
+        descriere: descriere.trim() || null,
         imagine,
-        brand: brand.trim() || null,
-        descriere: descriere.trim() || null
+        epuizat
       });
-      // Golire doar după ce serverul a confirmat salvarea
-      setNume("");
-      setCategorie("corzi");
-      setPret("");
-      setBrand("");
-      setDescriere("");
-      golesteImagine();
+      // Golire doar după ce serverul a confirmat salvarea (doar la adăugare)
+      if (resetDupaSalvare) {
+        setNume(GOL.nume);
+        setCategorie(GOL.categorie);
+        setPret("");
+        setBrandId(GOL.brand_id);
+        setDescriere("");
+        setEpuizat(GOL.epuizat);
+        golesteImagine();
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -196,19 +216,23 @@ export default function InstrumentForm({ onAdd }) {
 
       <div className="form-group">
         <label htmlFor="form-brand" className="form-label">
-          Marcă (opțional)
+          Marcă
         </label>
-        <input
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
           id="form-brand"
-          type="text"
           className="form-input"
-          value={brand}
-          onChange={(e) => setBrand(e.target.value)}
-          placeholder="ex: Yamaha"
-          maxLength={BRAND_MAX}
-          aria-invalid={campInvalid === "brand"}
-          data-testid="form-brand"
-        />
+          value={brandId ?? ""}
+          onChange={(e) => setBrandId(e.target.value === "" ? null : Number(e.target.value))}
+          data-testid="form-brand_id"
+        >
+          <option value="">Fără marcă</option>
+          {branduri.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.nume}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="form-group">
@@ -256,6 +280,18 @@ export default function InstrumentForm({ onAdd }) {
         )}
       </div>
 
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={epuizat}
+            onChange={(e) => setEpuizat(e.target.checked)}
+            data-testid="form-epuizat"
+          />
+          Stoc epuizat
+        </label>
+      )}
+
       {eroare && (
         <p className="error" role="alert" data-testid="form-error">
           {eroare}
@@ -268,7 +304,7 @@ export default function InstrumentForm({ onAdd }) {
         disabled={trimite}
         data-testid="form-submit"
       >
-        {trimite ? "Se salvează..." : "Adaugă instrumentul"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );

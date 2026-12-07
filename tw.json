@@ -2,5 +2,6 @@
   "resource": "instrumente",
   "title": "nume",
   "done": "epuizat",
-  "sample": { "categorie": "suflat", "pret": 1500 }
+  "sample": { "categorie": "suflat", "pret": 1500, "brand_id": 1 },
+  "categories": "branduri"
 }
