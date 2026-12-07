@@ -277,7 +277,14 @@ Aplicația are conturi: înregistrare, autentificare și ieșire. Parolele se sa
 - **Token în `localStorage`:** simplu pentru proiect, dar orice script rulat în pagină îl poate citi; aplicațiile reale preferă cookie-uri `httpOnly`.
 
 ### Datele importate din proiectul de Baze de date
-Catalogul are 109 instrumente: cele 9 de la început (cu poze și descrieri) și 100 importate din baza `inventory_system` a proiectului de Baze de date. Din baza veche s-au păstrat numărul de produse, categoria și prețul (rotunjit la lei, cu ordinea prețurilor din fiecare categorie); numele și mărcile, generate automat cu Faker, au fost înlocuite cu modele și mărci reale. A apărut categoria nouă **accesorii** (ENUM, `validation.js`, `constants.js`). Produsele importate nu au poze sau descrieri.
+Catalogul are 109 instrumente: cele 9 de la început (cu poze și descrieri) și 100 importate din baza `inventory_system` a proiectului de Baze de date. Din baza veche s-au păstrat numărul de produse, categoria și prețul (rotunjit la lei, cu ordinea prețurilor din fiecare categorie); numele și mărcile, generate automat cu Faker, au fost înlocuite cu modele și mărci reale. A apărut categoria nouă **accesorii** (ENUM, `validation.js`, `constants.js`). Produsele importate nu au descrieri.
+
+### Ilustrațiile produselor importate
+Cele 100 de produse importate au câte o ilustrație SVG (`frontend/public/images/instrument-10.svg` … `instrument-109.svg`), desenată de scriptul `tools/ilustratii/genereaza.mjs`: același decor ca fotografiile primelor 9 instrumente (studio întunecat, lumină caldă, podea de lemn), desenul tipului de instrument (chitară acustică sau electrică, vioară, pian, set de tobe, amplificator, pedală etc.) și un finisaj ales după id, ca produsele de același tip să nu arate identic. Sunt ilustrații stilizate, nu fotografii, și arată tipul produsului, nu modelul exact. În `schema.sql`, un `UPDATE` leagă fiecare produs de ilustrația lui.
+
+```bash
+node tools/ilustratii/genereaza.mjs   # regenerează toate cele 100 de ilustrații din schema.sql
+```
 
 ### Cum se rulează
 ```bash

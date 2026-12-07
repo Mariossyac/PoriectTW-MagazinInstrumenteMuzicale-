@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+<linearGradient id="fundal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a11"/><stop offset="1" stop-color="#140b06"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="#ffb860" stop-opacity="0.32"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+<linearGradient id="podea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3520"/><stop offset="1" stop-color="#20120a"/></linearGradient>
+<radialGradient id="vigneta" cx="0.5" cy="0.45" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+<filter id="estompat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="umbraMoale" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="grila" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#3a3530"/><line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-opacity="0.25" stroke-width="3"/></pattern>
+</defs>
+<rect width="800" height="800" fill="url(#fundal)"/>
+<g filter="url(#estompat)" opacity="0.55">
+  <rect x="20" y="420" width="150" height="230" rx="10" fill="#1a0f09"/>
+  <rect x="34" y="436" width="122" height="46" fill="#3a2516"/>
+  <circle cx="58" cy="459" r="7" fill="#c9a15a"/><circle cx="84" cy="459" r="7" fill="#c9a15a"/><circle cx="110" cy="459" r="7" fill="#c9a15a"/>
+  <rect x="620" y="320" width="170" height="16" fill="#3a2516"/>
+  <rect x="620" y="450" width="170" height="16" fill="#3a2516"/>
+  <rect x="640" y="350" width="26" height="100" fill="#4a2c18"/><rect x="672" y="360" width="20" height="90" fill="#2e4a52"/><rect x="700" y="354" width="28" height="96" fill="#5a2a1c"/>
+</g>
+<rect width="800" height="800" fill="url(#halo)"/>
+<rect x="0" y="650" width="800" height="150" fill="url(#podea)"/>
+<line x1="0" y1="672" x2="800" y2="672" stroke="#0d0704" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="60" y1="648" x2="60" y2="672" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="340" y1="648" x2="340" y2="672" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="620" y1="648" x2="620" y2="672" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="0" y1="698" x2="800" y2="698" stroke="#0d0704" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="200" y1="671" x2="200" y2="698" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="480" y1="671" x2="480" y2="698" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="760" y1="671" x2="760" y2="698" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="0" y1="730" x2="800" y2="730" stroke="#0d0704" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="60" y1="700" x2="60" y2="730" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="340" y1="700" x2="340" y2="730" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="620" y1="700" x2="620" y2="730" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="0" y1="768" x2="800" y2="768" stroke="#0d0704" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="200" y1="735" x2="200" y2="768" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="480" y1="735" x2="480" y2="768" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<line x1="760" y1="735" x2="760" y2="768" stroke="#0d0704" stroke-opacity="0.3" stroke-width="2"/>
+<ellipse cx="400" cy="658" rx="220" ry="24" fill="#000" opacity="0.55" filter="url(#umbraMoale)"/>
+<g transform="translate(400 650) scale(1.1)">
+<rect x="-175" y="-360" width="350" height="360" rx="14" fill="#151515"/>
+<rect x="-161" y="-346" width="322" height="46" rx="4" fill="#202020"/>
+<circle cx="-125" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="-97.22222222222223" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="-69.44444444444444" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="-41.66666666666666" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="-13.888888888888886" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="13.888888888888886" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="41.666666666666686" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="69.44444444444446" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="97.22222222222223" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/><circle cx="125" cy="-323" r="9" fill="#e8e4da" stroke="#111" stroke-width="2"/>
+<rect x="-159" y="-288" width="318" height="272" rx="6" fill="url(#grila)"/>
+<path d="M-60 -362 Q0 -392 60 -362" stroke="#111" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+<rect width="800" height="800" fill="url(#vigneta)"/>
+</svg>

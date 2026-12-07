@@ -274,6 +274,10 @@ INSERT INTO instrumente (user_id, brand_id, nume, categorie, pret, epuizat, crea
   (1, 3, 'Set tobe Pearl Roadshow', 'percutie', 3682, FALSE, '2026-05-18 12:00:00'),
   (1, 8, 'Chitară electro-acustică Ibanez AEG50', 'corzi', 3566, FALSE, '2026-05-18 12:00:00');
 
+-- Ilustrațiile produselor importate (generate de tools/ilustratii/genereaza.mjs);
+-- primele 9 instrumente au fotografii proprii
+UPDATE instrumente SET imagine = CONCAT('/images/instrument-', id, '.svg') WHERE id BETWEEN 10 AND 109;
+
 -- Fiecare cont este un magazin separat: Ana vinde corzi și accesorii,
 -- Bogdan clape, percuție și instrumente de suflat (separarea datelor se vede imediat)
 UPDATE instrumente SET user_id = 2 WHERE categorie IN ('clape', 'percutie', 'suflat');
