@@ -299,3 +299,17 @@ curl -s -w ' -> %{http_code}
 curl -s -w ' -> %{http_code}
 ' -X POST localhost:3001/auth/login -H "Content-Type: application/json"   -d '{"email":"ana@armonico.local","parola":"gresita1"}'                                     # 401
 ```
+
+### Tabel de verificare - Etapa 11
+
+| ID | Cerință | Unde (permalink) | Cum se verifică |
+| :--- | :--- | :--- | :--- |
+| **S11-R1** | înregistrarea creează cont; parola se salvează doar ca hash bcrypt | [routes/auth.js#L34-L69](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/routes/auth.js#L34-L69) | `SELECT parola_hash FROM users` |
+| **S11-R2** | autentificarea greșită dă 401, fără să spună ce a fost greșit | [routes/auth.js#L72-L90](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/routes/auth.js#L72-L90) | parolă greșită, email inexistent |
+| **S11-R3** | ruta protejată dă 401 fără token | [app.js#L29-L30](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/app.js#L29-L30), [middleware/auth.js](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/middleware/auth.js) | `curl` fără antet |
+| **S11-R4** | doi utilizatori văd liste diferite | [routes/instrumente.js#L9-L10 (req.user.id)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/routes/instrumente.js#L9-L10), [schema.sql#L279](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/database/schema.sql#L279) | Ana, apoi Bogdan |
+| **S11-R5** | elementul altui utilizator dă 404 la citire, modificare și ștergere | [routes/instrumente.js#L34-L46 (loadInstrument)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/routes/instrumente.js#L34-L46) | `curl` cu token-ul Anei pe un id al lui Bogdan |
+| **S11-R6** | `user_id` vine doar din `req.user.id` | [routes/instrumente.js](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/routes/instrumente.js), [routes/comenzi.js](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/backend/src/routes/comenzi.js) | caută `DEMO_USER_ID`, `req.body.user_id` |
+| **S11-R7** | reîncărcarea păstrează sesiunea, *Ieșire* o închide | [AuthContext.jsx#L13-L28](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/frontend/src/auth/AuthContext.jsx#L13-L28) | reîncarcă, apoi *Ieșire* |
+| **S11-R8** | secțiunea Etapa 11 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-11.md](ai-log/etapa-11.md) | citește |
+| **S11-R9** | commit-ul „Stage 11” publicat pe GitHub | [Commit Stage 11](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/ab71728) | istoricul de commit-uri |
