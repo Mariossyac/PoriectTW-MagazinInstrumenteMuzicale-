@@ -9,7 +9,9 @@ async function request(path, options = {}) {
     headers: { "Content-Type": "application/json", ...options.headers }
   });
   if (!res.ok) {
-    throw new Error(`Eroare server: ${res.status}`);
+    // API-ul propriu răspunde cu { error: "..." }
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `Eroare server: ${res.status}`);
   }
   // 204 No Content nu are corp
   return res.status === 204 ? null : res.json();
@@ -43,7 +45,8 @@ export function deleteInstrument(id) {
 
 // --- Comenzi ---
 
-// Salvarea unei comenzi în db.json prin json-server
+// Plasarea unei comenzi: se trimit doar datele de livrare și { id, cantitate };
+// serverul ia prețurile din catalog și întoarce comanda completă (număr, total, articole)
 export function salveazaComanda(comanda) {
   return request("/comenzi", { method: "POST", body: JSON.stringify(comanda) });
 }

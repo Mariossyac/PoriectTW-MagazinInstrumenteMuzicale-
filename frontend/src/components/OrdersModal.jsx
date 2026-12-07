@@ -1,6 +1,17 @@
 // frontend/src/components/OrdersModal.jsx
 import styles from "./OrdersModal.module.css";
 
+const ETICHETE_PLATA = {
+  card: "Card online (3D Secure)",
+  ramburs: "Ramburs la livrare"
+};
+
+// Serverul trimite data în format ISO; comenzile vechi din sesiune au deja text formatat
+function formateazaData(valoare) {
+  const d = new Date(valoare);
+  return Number.isNaN(d.getTime()) ? valoare : d.toLocaleString("ro-RO");
+}
+
 export default function OrdersModal({ isOpen, onClose, comenzi }) {
   if (!isOpen) return null;
 
@@ -38,7 +49,7 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
               <span className={styles.emptyOrdersIcon}>📦</span>
               <p className={styles.emptyOrdersTitle}>Nicio comandă plasată încă în această sesiune</p>
               <p className={styles.emptyOrdersSub}>
-                Toate comenzile finalizate vor fi înregistrate în <code>frontend/db.json</code> (cheia <code>comenzi</code>) și listate aici.
+                Toate comenzile finalizate sunt salvate pe server (ruta <code>/comenzi</code>) și listate aici.
               </p>
             </div>
           ) : (
@@ -62,7 +73,7 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
                   <div className={styles.orderCardHeader}>
                     <div>
                       <span className={styles.orderBadge}>#{cmd.numar}</span>
-                      <span className={styles.orderDate}>{cmd.data}</span>
+                      <span className={styles.orderDate}>{formateazaData(cmd.data)}</span>
                     </div>
                     <span className={styles.orderTotalBadge}>
                       {cmd.total.toLocaleString("ro-RO")} RON
@@ -77,7 +88,7 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
                       <strong>Livrare la:</strong> {cmd.client.oras}, {cmd.client.adresa}
                     </p>
                     <p className={styles.orderDetailLine}>
-                      <strong>Metodă plată:</strong> {cmd.plata}
+                      <strong>Metodă plată:</strong> {ETICHETE_PLATA[cmd.plata] ?? cmd.plata}
                     </p>
                     {cmd.client.observatii && (
                       <p className={styles.orderDetailLine}>

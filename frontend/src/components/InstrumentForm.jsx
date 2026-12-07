@@ -11,7 +11,7 @@ const PRET_MAX = 100000;
 const IMAGINE_TIPURI = ["image/jpeg", "image/png", "image/webp"];
 const IMAGINE_MAX_MB = 1;
 
-// Citește fișierul ales și îl transformă în text (data URL base64), salvabil în db.json
+// Citește fișierul ales și îl transformă în text (data URL base64), trimis serverului în JSON
 function citesteImagine(fisier) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -84,10 +84,11 @@ export default function InstrumentForm({ onAdd }) {
 
     if (pret.trim() === "") return { camp: "pret", mesaj: "Prețul este obligatoriu." };
     const valoare = Number(pret);
-    if (!Number.isFinite(valoare) || valoare < PRET_MIN || valoare > PRET_MAX) {
+    // Număr întreg, ca pe server (backend/src/validation.js)
+    if (!Number.isInteger(valoare) || valoare < PRET_MIN || valoare > PRET_MAX) {
       return {
         camp: "pret",
-        mesaj: `Prețul trebuie să fie un număr între ${PRET_MIN} și ${PRET_MAX.toLocaleString("ro-RO")} RON.`
+        mesaj: `Prețul trebuie să fie un număr întreg între ${PRET_MIN} și ${PRET_MAX.toLocaleString("ro-RO")} RON.`
       };
     }
 

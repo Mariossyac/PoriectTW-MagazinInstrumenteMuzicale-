@@ -7,7 +7,8 @@
 - [x] Etapa 6: Date de la un mock API
 - [x] Etapa 7: Formular și validare
 - [x] Etapa 8: Rutare și pagină de detaliu
-- [ ] Etapa 9: Server propriu cu Express
+- [x] Etapa 9: Server propriu cu Express
+- [ ] Etapa 10: MariaDB și CRUD complet
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -137,3 +138,45 @@ Aplicația are acum mai multe pagini, cu **React Router** (`BrowserRouter` în `
 | **S8-R6** | Atributele `data-testid` din tabelele 7.3 și 8.2; ruta `/instrumente/:id` | [Layout.jsx](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/843fe20/frontend/src/components/Layout.jsx), [InstrumentCard.jsx](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/843fe20/frontend/src/components/InstrumentCard.jsx), [InstrumentDetaliuPage.jsx](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/843fe20/frontend/src/pages/InstrumentDetaliuPage.jsx), [NotFoundPage.jsx](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/843fe20/frontend/src/pages/NotFoundPage.jsx) | `querySelector` în consolă |
 | **S8-R7** | Secțiunea Etapa 8 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-08.md](ai-log/etapa-08.md) | citește |
 | **S8-R8** | Commit-ul „Stage 8” publicat pe GitHub | [Commit Stage 8](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/843fe20) | istoricul de commit-uri |
+
+## Etapa 9: Server propriu (Node.js și Express)
+`json-server` a dispărut din proiect. API-ul este un server Express în `backend/`, cu rute REST, validare pe server și CORS. Datele stau încă în memorie (`backend/src/store.js`) și revin la valorile inițiale la repornire.
+
+| Metodă și rută | Ce face | Coduri |
+| :--- | :--- | :--- |
+| `GET /instrumente` | lista instrumentelor | 200 |
+| `GET /instrumente/:id` | un instrument | 200, 400, 404 |
+| `POST /instrumente` | adăugare | 201, 400 |
+| `PATCH /instrumente/:id` | modificare parțială | 200, 400, 404 |
+| `DELETE /instrumente/:id` | ștergere | 204, 400, 404 |
+| `GET /comenzi`, `GET /comenzi/:id` | istoricul comenzilor | 200, 400, 404 |
+| `POST /comenzi` | plasarea unei comenzi | 201, 400 |
+| `GET /health` | verificare rapidă că serverul rulează | 200 |
+
+- **Lista albă de câmpuri:** `validation.js` păstrează doar câmpurile cunoscute (`nume`, `categorie`, `pret`, `epuizat`, `brand`, `descriere`, `imagine`); orice altceva (`id`, `user_id`) este ignorat. Categoriile sunt aceleași ca în `frontend/src/constants.js`.
+- **Comenzile nu au încredere în client:** frontendul trimite doar datele de livrare și `{ id, cantitate }`. Serverul ia numele și prețul din catalog, calculează totalul, generează numărul comenzii și refuză cu 400 instrumentele inexistente sau epuizate.
+- **Poze:** limita `express.json` este 2 MB (o poză de 1 MB are ~1,4 MB în base64); se acceptă doar `data:image/jpeg|png|webp` sau o cale `/images/...`.
+- **Erori:** toate răspunsurile de eroare au forma `{ "error": "..." }`, iar `api.js` afișează mesajul primit (ex. „Instrumentul nu există”). JSON stricat → 400, corp prea mare → 413.
+
+### Cum se rulează
+```bash
+cd backend && npm install && npm run dev     # terminal 1, port 3001
+cd frontend && npm install && npm run dev    # terminal 2, port 5173
+```
+
+### Testare cu curl (Git Bash)
+```bash
+curl -s -w ' -> %{http_code}
+' http://localhost:3001/instrumente
+curl -s -w ' -> %{http_code}
+' -X POST http://localhost:3001/instrumente   -H "Content-Type: application/json" -d '{"nume":"Vioara Yamaha V5","categorie":"corzi","pret":1500}'
+curl -s -w ' -> %{http_code}
+' -X POST http://localhost:3001/instrumente   -H "Content-Type: application/json" -d '{"nume":""}'
+curl -s -w ' -> %{http_code}
+' -X PATCH http://localhost:3001/instrumente/10   -H "Content-Type: application/json" -d '{"epuizat":true}'
+curl -s -w ' -> %{http_code}
+' http://localhost:3001/instrumente/999
+curl -s -w ' -> %{http_code}
+' -X DELETE http://localhost:3001/instrumente/10
+```
+Rezultat așteptat: 200, 201, 400, 200, 404, 204.

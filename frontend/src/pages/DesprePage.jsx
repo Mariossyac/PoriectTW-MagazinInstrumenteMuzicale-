@@ -23,7 +23,7 @@ export default function DesprePage() {
           <li>React 19 + Vite</li>
           <li>React Router</li>
           <li>CSS Modules</li>
-          <li>json-server (API REST simulat)</li>
+          <li>Node.js + Express (API REST propriu)</li>
         </ul>
 
         <Link to="/" className={styles.back}>

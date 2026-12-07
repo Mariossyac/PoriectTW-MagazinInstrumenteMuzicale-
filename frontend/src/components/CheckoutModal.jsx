@@ -41,7 +41,7 @@ export default function CheckoutModal({
     return noiErori;
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const gasite = valideazaFormular();
     if (Object.keys(gasite).length > 0) {
@@ -51,11 +51,9 @@ export default function CheckoutModal({
 
     setErori({});
     setProcesare(true);
-
-    // Simulăm o scurtă procesare asincronă pentru senzația de sistem real
-    setTimeout(() => {
-      setProcesare(false);
-      onFinalizareComanda({
+    try {
+      // Serverul validează din nou datele și recalculează totalul din catalog
+      await onFinalizareComanda({
         nume,
         telefon,
         email,
@@ -63,10 +61,13 @@ export default function CheckoutModal({
         adresa,
         metodaPlata,
         observatii,
-        total: totalCos,
         articole: cos
       });
-    }, 700);
+    } catch (err) {
+      setErori({ server: err.message });
+    } finally {
+      setProcesare(false);
+    }
   }
 
   return (
@@ -264,6 +265,12 @@ export default function CheckoutModal({
                 </span>
               </div>
             </div>
+
+            {erori.server && (
+              <p className="error" role="alert" data-testid="checkout-error">
+                Comanda nu a putut fi plasată: {erori.server}
+              </p>
+            )}
 
             <button
               type="submit"

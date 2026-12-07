@@ -37,7 +37,7 @@ export default function InstrumentePage() {
         if (!ignore) setInstrumente(data);
       } catch (err) {
         if (!ignore) {
-          setError(`Nu am putut încărca datele: ${err.message}. Rulează npm run api?`);
+          setError(`Nu am putut încărca datele: ${err.message}. Rulează backend-ul (cd backend && npm run dev)?`);
         }
       } finally {
         if (!ignore) setLoading(false);

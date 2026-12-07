@@ -90,12 +90,11 @@ export default function Layout() {
     setCheckoutDeschis(true);
   }
 
-  // Finalizare comandă: salvată în db.json prin API și stocată în sesiunea curentă
+  // Finalizare comandă: întâi serverul, apoi ecranul.
+  // Se trimit doar datele de livrare și { id, cantitate }; numărul, prețurile și totalul
+  // vin de la server. O eroare (ex. instrument epuizat între timp) ajunge în CheckoutModal.
   async function handleFinalizareComanda(dateComanda) {
-    const numarComanda = `ARM-${Math.floor(1000 + Math.random() * 9000)}`;
-    const comandaNoua = {
-      numar: numarComanda,
-      data: new Date().toLocaleString("ro-RO"),
+    const comandaNoua = await salveazaComanda({
       client: {
         nume: dateComanda.nume,
         telefon: dateComanda.telefon,
@@ -104,22 +103,9 @@ export default function Layout() {
         adresa: dateComanda.adresa,
         observatii: dateComanda.observatii || null
       },
-      plata: dateComanda.metodaPlata === "card" ? "Card online (3D Secure)" : "Ramburs la livrare",
-      total: dateComanda.total,
-      articole: dateComanda.articole.map((i) => ({
-        id: i.id,
-        nume: i.nume,
-        pret: i.pret,
-        cantitate: i.cantitate,
-        subtotal: i.pret * i.cantitate
-      }))
-    };
-
-    try {
-      await salveazaComanda(comandaNoua);
-    } catch (err) {
-      console.warn("Nu s-a putut salva comanda în db.json prin API:", err);
-    }
+      plata: dateComanda.metodaPlata,
+      articole: dateComanda.articole.map((i) => ({ id: i.id, cantitate: i.cantitate }))
+    });
 
     const listaActualizata = [comandaNoua, ...comenziSesiune];
     setComenziSesiune(listaActualizata);
@@ -130,10 +116,10 @@ export default function Layout() {
     }
 
     setComandaPlasata({
-      numar: numarComanda,
-      nume: dateComanda.nume,
-      total: dateComanda.total,
-      articoleCount: dateComanda.articole.reduce((acc, i) => acc + i.cantitate, 0)
+      numar: comandaNoua.numar,
+      nume: comandaNoua.client.nume,
+      total: comandaNoua.total,
+      articoleCount: comandaNoua.articole.reduce((acc, i) => acc + i.cantitate, 0)
     });
 
     setCos([]);
