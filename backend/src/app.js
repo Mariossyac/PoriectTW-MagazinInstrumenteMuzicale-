@@ -5,6 +5,8 @@ import cors from "cors";
 import instrumenteRouter from "./routes/instrumente.js";
 import comenziRouter from "./routes/comenzi.js";
 import branduriRouter from "./routes/branduri.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -20,8 +22,12 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/instrumente", instrumenteRouter);
-app.use("/comenzi", comenziRouter);
+app.use("/auth", authRouter);
+
+// Tot ce e sub /instrumente și /comenzi cere un token valid;
+// lista de mărci rămâne publică (este aceeași pentru toți)
+app.use("/instrumente", requireAuth, instrumenteRouter);
+app.use("/comenzi", requireAuth, comenziRouter);
 app.use("/branduri", branduriRouter);
 
 // Rută necunoscută

@@ -6,7 +6,7 @@ const ETICHETE_PLATA = {
   ramburs: "Ramburs la livrare"
 };
 
-// Serverul trimite data în format ISO; comenzile vechi din sesiune au deja text formatat
+// Serverul trimite data în format ISO; dacă nu se poate citi, se afișează textul primit
 function formateazaData(valoare) {
   const d = new Date(valoare);
   return Number.isNaN(d.getTime()) ? valoare : d.toLocaleString("ro-RO");
@@ -19,7 +19,7 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(comenzi, null, 2));
     const downloadAnchor = document.createElement("a");
     downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `comenzi_sesiune_${new Date().toISOString().slice(0, 10)}.json`);
+    downloadAnchor.setAttribute("download", `comenzile_mele_${new Date().toISOString().slice(0, 10)}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
@@ -30,8 +30,8 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
       <div className={styles.ordersModal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.ordersHeader}>
           <div>
-            <span className={styles.ordersPill}>Sesiune activă</span>
-            <h2 className={styles.ordersTitle}>Comenzile din această sesiune</h2>
+            <span className={styles.ordersPill}>Contul tău</span>
+            <h2 className={styles.ordersTitle}>Comenzile tale</h2>
           </div>
           <button
             type="button"
@@ -46,16 +46,16 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
         <div className={styles.ordersBody}>
           {comenzi.length === 0 ? (
             <div className={styles.ordersEmpty}>
-              <p className={styles.emptyOrdersTitle}>Nicio comandă plasată încă în această sesiune</p>
+              <p className={styles.emptyOrdersTitle}>Nu ai plasat încă nicio comandă</p>
               <p className={styles.emptyOrdersSub}>
-                Toate comenzile finalizate sunt salvate pe server (ruta <code>/comenzi</code>) și listate aici.
+                Comenzile finalizate din coș se salvează în contul tău și apar aici.
               </p>
             </div>
           ) : (
             <div className="orders-list">
               <div className={styles.ordersActionsBar}>
                 <p className={styles.ordersCountText}>
-                  Ai plasat <strong>{comenzi.length}</strong> {comenzi.length === 1 ? "comandă" : "comenzi"} în această sesiune:
+                  Ai plasat <strong>{comenzi.length}</strong> {comenzi.length === 1 ? "comandă" : "comenzi"}:
                 </p>
                 <button
                   type="button"

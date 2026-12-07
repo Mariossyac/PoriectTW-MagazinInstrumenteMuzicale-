@@ -24,6 +24,8 @@ export default function DesprePage() {
           <li>React Router</li>
           <li>CSS Modules</li>
           <li>Node.js + Express (API REST propriu)</li>
+          <li>MariaDB</li>
+          <li>Conturi cu parole bcrypt și autentificare JWT</li>
         </ul>
 
         <Link to="/" className={styles.back}>

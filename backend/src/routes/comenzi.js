@@ -6,6 +6,9 @@ import { genereazaNumarComanda, parseId, valideazaComanda } from "../validation.
 
 const router = Router();
 
+// Regula de proprietate: o comandă aparține contului din token (req.user.id);
+// fiecare interogare filtrează după el, deci un cont nu vede comenzile altuia.
+
 // Transformă rândurile din comenzi + comanda_articole în forma trimisă frontendului
 function mapComanda(row, articole) {
   return {
@@ -32,16 +35,17 @@ function mapComanda(row, articole) {
   };
 }
 
-// Citește comenzile cu id-urile date, împreună cu articolele lor
-async function getComenzi(ids) {
+// Citește comenzile utilizatorului cu id-urile date, împreună cu articolele lor
+async function getComenzi(ids, userId) {
   if (ids.length === 0) return [];
   const [comenzi] = await pool.query(
-    "SELECT * FROM comenzi WHERE id IN (?) ORDER BY created_at DESC, id DESC",
-    [ids]
+    "SELECT * FROM comenzi WHERE id IN (?) AND user_id = ? ORDER BY created_at DESC, id DESC",
+    [ids, userId]
   );
+  if (comenzi.length === 0) return [];
   const [articole] = await pool.query(
     "SELECT * FROM comanda_articole WHERE comanda_id IN (?) ORDER BY id",
-    [ids]
+    [comenzi.map((c) => c.id)]
   );
   return comenzi.map((c) =>
     mapComanda(
@@ -53,15 +57,15 @@ async function getComenzi(ids) {
 
 // GET /comenzi (cele mai noi primele)
 router.get("/", async (req, res) => {
-  const [rows] = await pool.query("SELECT id FROM comenzi");
-  res.json(await getComenzi(rows.map((r) => r.id)));
+  const [rows] = await pool.query("SELECT id FROM comenzi WHERE user_id = ?", [req.user.id]);
+  res.json(await getComenzi(rows.map((r) => r.id), req.user.id));
 });
 
 // GET /comenzi/:id
 router.get("/:id", async (req, res) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ error: "Id invalid" });
-  const [comanda] = await getComenzi([id]);
+  const [comanda] = await getComenzi([id], req.user.id);
   if (!comanda) return res.status(404).json({ error: "Comanda nu există" });
   res.json(comanda);
 });
@@ -84,11 +88,12 @@ router.post("/", async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // FOR UPDATE blochează rândurile până la final, ca stocul să nu se schimbe între timp
+    // FOR UPDATE blochează rândurile până la final, ca stocul să nu se schimbe între timp.
+    // Doar instrumentele contului curent: ale altui cont apar ca inexistente.
     const ids = date.articole.map((a) => a.id);
     const [instrumente] = await conn.query(
-      "SELECT id, nume, pret, epuizat FROM instrumente WHERE id IN (?) FOR UPDATE",
-      [ids]
+      "SELECT id, nume, pret, epuizat FROM instrumente WHERE id IN (?) AND user_id = ? FOR UPDATE",
+      [ids, req.user.id]
     );
 
     const articole = date.articole.map(({ id, cantitate }) => {
@@ -105,10 +110,11 @@ router.post("/", async (req, res) => {
     for (let incercare = 0; comandaId === null; incercare++) {
       try {
         const [result] = await conn.query(
-          `INSERT INTO comenzi (numar, client_nume, client_telefon, client_email,
+          `INSERT INTO comenzi (user_id, numar, client_nume, client_telefon, client_email,
                                 client_oras, client_adresa, observatii, plata, total)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
+            req.user.id,
             genereazaNumarComanda(),
             client.nume,
             client.telefon,
@@ -132,7 +138,7 @@ router.post("/", async (req, res) => {
     );
 
     await conn.commit();
-    const [comanda] = await getComenzi([comandaId]);
+    const [comanda] = await getComenzi([comandaId], req.user.id);
     res.status(201).json(comanda);
   } catch (err) {
     await conn.rollback();

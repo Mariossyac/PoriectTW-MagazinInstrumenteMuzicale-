@@ -5,7 +5,8 @@ export const CATEGORII = [
   { value: "corzi", label: "Corzi" },
   { value: "clape", label: "Claviaturi & Piane" },
   { value: "percutie", label: "Percuție" },
-  { value: "suflat", label: "Suflat" }
+  { value: "suflat", label: "Suflat" },
+  { value: "accesorii", label: "Accesorii" }
 ];
 
 // { corzi: "Corzi", clape: "Claviaturi & Piane", ... }
@@ -19,5 +20,6 @@ export const CATEGORII_FILTRU = [
   { id: "corzi", eticheta: "Corzi" },
   { id: "clape", eticheta: "Clape" },
   { id: "percutie", eticheta: "Percuție" },
-  { id: "suflat", eticheta: "Suflat" }
+  { id: "suflat", eticheta: "Suflat" },
+  { id: "accesorii", eticheta: "Accesorii" }
 ];

@@ -7,7 +7,7 @@ export default function InstrumentList({ instrumente, onToggle, onDelete, onAddT
   if (instrumente.length === 0) {
     return (
       <p className="empty" data-testid="empty">
-        Nu există niciun instrument în catalog.
+        Niciun instrument de afișat. Adaugă unul din formularul „Adaugă instrument”.
       </p>
     );
   }

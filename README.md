@@ -9,7 +9,8 @@
 - [x] Etapa 8: Rutare și pagină de detaliu
 - [x] Etapa 9: Server propriu cu Express
 - [x] Etapa 10: MariaDB și CRUD complet
-- [ ] Etapa 11: Autentificare cu JWT
+- [x] Etapa 11: Autentificare cu JWT
+- [ ] Etapa 12: Docker Compose
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -253,3 +254,48 @@ Rezultat așteptat: 200, 400 („Marca nu există”), 201 (titlul este salvat c
 | **S10-R7** | `up -d` pornește baza, `down -v` o resetează | [docker-compose.yml](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/docker-compose.yml), [database/Dockerfile](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/bc22451/database/Dockerfile) | rulează ambele |
 | **S10-R8** | secțiunea Etapa 10 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-10.md](ai-log/etapa-10.md) | citește |
 | **S10-R9** | commit-ul „Stage 10” publicat pe GitHub | [Commit Stage 10](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/bc22451) | istoricul de commit-uri |
+
+## Etapa 11: Autentificare (JWT)
+Aplicația are conturi: înregistrare, autentificare și ieșire. Parolele se salvează doar ca hash **bcrypt** (cost 10), iar serverul emite un **token JWT** (valabil 2 ore), trimis automat de `api.js` în antetul `Authorization: Bearer ...`. Rutele `/instrumente` și `/comenzi` sunt protejate de middleware-ul `requireAuth`; `/branduri` rămâne publică.
+
+**Fiecare cont este un magazin separat:** își vede și își gestionează doar propriile instrumente și comenzi. Id-ul utilizatorului vine **exclusiv din token** (`req.user.id`), niciodată din corpul cererii; fiecare interogare are `AND user_id = ?`. Instrumentul sau comanda altui cont răspunde cu **404** (nu 403), deci nici existența lor nu se confirmă.
+
+| Cont demo | Parolă | Magazinul |
+| :--- | :--- | :--- |
+| `ana@armonico.local` | `parola123` | corzi și accesorii (57 de instrumente) |
+| `bogdan@armonico.local` | `parola123` | clape, percuție și suflat (52 de instrumente) |
+
+| Rută | Ce face | Coduri |
+| :--- | :--- | :--- |
+| `POST /auth/register` | `{ nume, email, parola }` → cont nou + token | 201, 400, 409 (email folosit) |
+| `POST /auth/login` | `{ email, parola }` → `{ token, user }` | 200, 401 (același mesaj pentru email inexistent și parolă greșită) |
+| `GET /auth/me` | utilizatorul din token (verificarea sesiunii la reîncărcare) | 200, 401 |
+
+- **Server:** refuză să pornească dacă `JWT_SECRET` lipsește sau are sub 32 de caractere; hash-ul parolei nu este trimis niciodată clientului; la un email inexistent se rulează tot un `bcrypt.compare` (cu un hash fals), ca timpul de răspuns să nu trădeze ce conturi există.
+- **Comenzi pe cont:** tabela `comenzi` are `user_id`; fereastra „Comenzi” afișează comenzile contului din baza de date. O comandă poate conține doar instrumentele contului curent (ale altui cont apar ca inexistente).
+- **Frontend:** `AuthContext` (utilizatorul curent, `login`, `register`, `logout`), `ProtectedRoute` (trimite la `/login` și reține pagina cerută), paginile `/login` și `/register`, antetul cu numele utilizatorului și butonul *Ieșire*. Reîncărcarea păstrează sesiunea; un token expirat scoate utilizatorul din cont fără ecrane de eroare. Coșul se păstrează la ieșirea din cont (alegere de proiect).
+- **Token în `localStorage`:** simplu pentru proiect, dar orice script rulat în pagină îl poate citi; aplicațiile reale preferă cookie-uri `httpOnly`.
+
+### Datele importate din proiectul de Baze de date
+Catalogul are 109 instrumente: cele 9 de la început (cu poze și descrieri) și 100 importate din baza `inventory_system` a proiectului de Baze de date. Din baza veche s-au păstrat numărul de produse, categoria și prețul (rotunjit la lei, cu ordinea prețurilor din fiecare categorie); numele și mărcile, generate automat cu Faker, au fost înlocuite cu modele și mărci reale. A apărut categoria nouă **accesorii** (ENUM, `validation.js`, `constants.js`). Produsele importate nu au poze sau descrieri.
+
+### Cum se rulează
+```bash
+docker compose down -v && docker compose up -d   # schema nouă: utilizatorii demo și datele lor
+cd backend && cp .env.example .env               # apoi un JWT_SECRET nou, generat cu:
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+npm install && npm run dev
+```
+
+### Testare cu curl (Git Bash)
+```bash
+TOKEN=$(curl -s -X POST localhost:3001/auth/login -H "Content-Type: application/json"   -d '{"email":"ana@armonico.local","parola":"parola123"}'   | node -pe "JSON.parse(require('fs').readFileSync(0)).token")
+curl -s -w ' -> %{http_code}
+' localhost:3001/instrumente                                   # 401
+curl -s -o /dev/null -w '%{http_code}
+' -H "Authorization: Bearer $TOKEN" localhost:3001/instrumente     # 200, doar ale Anei
+curl -s -w ' -> %{http_code}
+' -H "Authorization: Bearer $TOKEN" localhost:3001/instrumente/2  # al lui Bogdan: 404
+curl -s -w ' -> %{http_code}
+' -X POST localhost:3001/auth/login -H "Content-Type: application/json"   -d '{"email":"ana@armonico.local","parola":"gresita1"}'                                     # 401
+```

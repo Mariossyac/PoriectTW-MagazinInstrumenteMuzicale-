@@ -6,8 +6,8 @@ import { parseId, valideazaInstrument } from "../validation.js";
 
 const router = Router();
 
-// Etapa 10: utilizator demo fix. În Etapa 11 este înlocuit cu id-ul din token.
-const DEMO_USER_ID = 1;
+// Regula de proprietate: fiecare interogare filtrează după req.user.id,
+// adică după id-ul din token, niciodată după un user_id trimis de client.
 
 // JOIN cu branduri, ca răspunsul să conțină și numele mărcii
 const SELECT_INSTRUMENT = `
@@ -37,7 +37,7 @@ async function loadInstrument(req, res) {
     res.status(400).json({ error: "Id invalid" });
     return null;
   }
-  const instrument = await getInstrument(id, DEMO_USER_ID);
+  const instrument = await getInstrument(id, req.user.id);
   if (!instrument) {
     res.status(404).json({ error: "Instrumentul nu există" });
     return null;
@@ -49,7 +49,7 @@ async function loadInstrument(req, res) {
 router.get("/", async (req, res) => {
   const [rows] = await pool.query(
     `${SELECT_INSTRUMENT} WHERE i.user_id = ? ORDER BY i.epuizat ASC, i.created_at DESC, i.id DESC`,
-    [DEMO_USER_ID]
+    [req.user.id]
   );
   res.json(rows.map(mapInstrument));
 });
@@ -72,7 +72,7 @@ router.post("/", async (req, res) => {
        (user_id, brand_id, nume, categorie, pret, epuizat, descriere, imagine)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
-      DEMO_USER_ID,
+      req.user.id,
       date.brand_id,
       date.nume,
       date.categorie,
@@ -82,7 +82,7 @@ router.post("/", async (req, res) => {
       date.imagine
     ]
   );
-  res.status(201).json(await getInstrument(result.insertId, DEMO_USER_ID));
+  res.status(201).json(await getInstrument(result.insertId, req.user.id));
 });
 
 // PATCH /instrumente/:id (modificare parțială)
@@ -104,9 +104,9 @@ router.patch("/:id", async (req, res) => {
   await pool.query(`UPDATE instrumente SET ${set} WHERE id = ? AND user_id = ?`, [
     ...coloane.map((col) => date[col]),
     instrument.id,
-    DEMO_USER_ID
+    req.user.id
   ]);
-  res.json(await getInstrument(instrument.id, DEMO_USER_ID));
+  res.json(await getInstrument(instrument.id, req.user.id));
 });
 
 // DELETE /instrumente/:id
@@ -116,7 +116,7 @@ router.delete("/:id", async (req, res) => {
   if (!instrument) return;
   await pool.query("DELETE FROM instrumente WHERE id = ? AND user_id = ?", [
     instrument.id,
-    DEMO_USER_ID
+    req.user.id
   ]);
   res.status(204).end();
 });

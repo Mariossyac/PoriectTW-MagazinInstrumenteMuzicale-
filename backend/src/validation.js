@@ -2,7 +2,7 @@
 // Validare pe server: datele de la client nu sunt niciodată de încredere.
 // Valorile fixe trebuie să fie identice cu cele din frontend/src/constants.js.
 
-export const CATEGORII = ["corzi", "clape", "percutie", "suflat"];
+export const CATEGORII = ["corzi", "clape", "percutie", "suflat", "accesorii"];
 export const PLATI = ["card", "ramburs"];
 
 const NUME_MAX = 100;

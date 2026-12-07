@@ -1,0 +1,90 @@
+/* Etapa 11: paginile de autentificare și cont nou */
+.page {
+  width: 100%;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.wrap {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+}
+
+.title {
+  font-size: 1.8rem;
+  color: var(--text-heading);
+}
+
+.subtitle {
+  margin: 0.35rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.form :global(.error) {
+  margin-bottom: 1rem;
+}
+
+.submit {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fffaf0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.submit:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.alt {
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.alt a {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.demo {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit {
+    transition: none;
+  }
+}

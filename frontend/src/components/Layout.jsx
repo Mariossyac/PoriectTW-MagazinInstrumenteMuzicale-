@@ -1,12 +1,13 @@
 // frontend/src/components/Layout.jsx
-// Layout comun tuturor paginilor: antet cu navigație, coș, comenzi, temă și subsol.
+// Layout comun tuturor paginilor: antet cu navigație, cont, coș, comenzi, temă și subsol.
 // Pagina curentă se desenează în locul lui <Outlet />.
-import { useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import CartDrawer from "./CartDrawer.jsx";
 import CheckoutModal from "./CheckoutModal.jsx";
 import OrdersModal from "./OrdersModal.jsx";
-import { salveazaComanda } from "../api.js";
+import { useAuth } from "../auth/AuthContext.jsx";
+import { fetchComenzi, salveazaComanda } from "../api.js";
 import styles from "./Layout.module.css";
 
 // NavLink marchează singur pagina curentă
@@ -19,25 +20,47 @@ function temaInitiala() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-// Comenzile stocate în sesiunea curentă a browserului
-function comenziInitiale() {
-  try {
-    const raw = sessionStorage.getItem("armonico_comenzi_sesiune");
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
 export default function Layout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
   // State-ul care trebuie să supraviețuiască navigării între pagini stă aici
   const [tema, setTema] = useState(temaInitiala);
   const [cos, setCos] = useState([]);
   const [cosDeschis, setCosDeschis] = useState(false);
   const [checkoutDeschis, setCheckoutDeschis] = useState(false);
   const [comandaPlasata, setComandaPlasata] = useState(null);
-  const [comenziSesiune, setComenziSesiune] = useState(comenziInitiale);
+  // Etapa 11: comenzile contului curent, citite de pe server.
+  // Se reține și al cui cont sunt, ca după schimbarea contului să nu apară comenzile altcuiva.
+  const [comenziCont, setComenziCont] = useState({ userId: null, lista: [] });
   const [ordersModalDeschis, setOrdersModalDeschis] = useState(false);
+
+  // La autentificare (sau la schimbarea contului) se încarcă comenzile acelui cont
+  useEffect(() => {
+    if (!user) return;
+    let ignore = false;
+    fetchComenzi()
+      .then((lista) => {
+        if (!ignore) setComenziCont({ userId: user.id, lista });
+      })
+      .catch(() => {
+        // fără istoric afișat; o eroare de autentificare scoate oricum utilizatorul din cont
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [user]);
+
+  const comenzi = user && comenziCont.userId === user.id ? comenziCont.lista : [];
+
+  // Ieșire din cont. Coșul se păstrează (alegere de proiect); comenzile afișate dispar
+  function handleLogout() {
+    logout();
+    setOrdersModalDeschis(false);
+    setCheckoutDeschis(false);
+    setCosDeschis(false);
+    navigate("/login");
+  }
 
   // Comutarea temei
   function handleTema() {
@@ -121,13 +144,7 @@ export default function Layout() {
       articole: dateComanda.articole.map((i) => ({ id: i.id, cantitate: i.cantitate }))
     });
 
-    const listaActualizata = [comandaNoua, ...comenziSesiune];
-    setComenziSesiune(listaActualizata);
-    try {
-      sessionStorage.setItem("armonico_comenzi_sesiune", JSON.stringify(listaActualizata));
-    } catch {
-      // ignore
-    }
+    setComenziCont((prev) => ({ userId: user.id, lista: [comandaNoua, ...prev.lista] }));
 
     setComandaPlasata({
       numar: comandaNoua.numar,
@@ -185,39 +202,66 @@ export default function Layout() {
           </Link>
 
           <nav className={styles.nav} data-testid="nav">
-            <NavLink to="/" end className={navClass}>
-              Catalog
-            </NavLink>
+            {user && (
+              <NavLink to="/" end className={navClass}>
+                Catalog
+              </NavLink>
+            )}
             <NavLink to="/despre" className={navClass}>
               Despre
             </NavLink>
+            {!user && (
+              <>
+                <NavLink to="/login" className={navClass}>
+                  Intră în cont
+                </NavLink>
+                <NavLink to="/register" className={navClass}>
+                  Cont nou
+                </NavLink>
+              </>
+            )}
           </nav>
 
           <div className={styles.navControls}>
-            <button
-              type="button"
-              className={styles.ordersNavBtn}
-              onClick={() => setOrdersModalDeschis(true)}
-              aria-label="Vezi comenzile din această sesiune"
-              title="Vezi comenzile din această sesiune de rulare"
-            >
-              <span>Comenzi</span>
-              {comenziSesiune.length > 0 && (
-                <span className={styles.ordersBadgePill}>{comenziSesiune.length}</span>
-              )}
-            </button>
+            {user && (
+              <>
+                <span className={styles.userName} data-testid="user-name">
+                  {user.nume}
+                </span>
+                <button
+                  type="button"
+                  className={styles.logoutBtn}
+                  onClick={handleLogout}
+                  data-testid="logout"
+                >
+                  Ieșire
+                </button>
 
-            <button
-              type="button"
-              className={styles.cartToggleBtn}
-              onClick={() => setCosDeschis(true)}
-              aria-label="Deschide coșul de cumpărături"
-            >
-              <span>Coș</span>
-              {totalArticoleCos > 0 && (
-                <span className={styles.cartBadgePill}>{totalArticoleCos}</span>
-              )}
-            </button>
+                <button
+                  type="button"
+                  className={styles.ordersNavBtn}
+                  onClick={() => setOrdersModalDeschis(true)}
+                  aria-label="Vezi comenzile tale"
+                >
+                  <span>Comenzi</span>
+                  {comenzi.length > 0 && (
+                    <span className={styles.ordersBadgePill}>{comenzi.length}</span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  className={styles.cartToggleBtn}
+                  onClick={() => setCosDeschis(true)}
+                  aria-label="Deschide coșul de cumpărături"
+                >
+                  <span>Coș</span>
+                  {totalArticoleCos > 0 && (
+                    <span className={styles.cartBadgePill}>{totalArticoleCos}</span>
+                  )}
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -257,7 +301,7 @@ export default function Layout() {
       <OrdersModal
         isOpen={ordersModalDeschis}
         onClose={() => setOrdersModalDeschis(false)}
-        comenzi={comenziSesiune}
+        comenzi={comenzi}
       />
 
       <footer className={styles.storeFooter}>

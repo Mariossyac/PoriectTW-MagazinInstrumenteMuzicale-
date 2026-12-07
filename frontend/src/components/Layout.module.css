@@ -183,6 +183,34 @@
   color: var(--text-heading);
 }
 
+/* Etapa 11: numele utilizatorului și butonul de ieșire */
+.user-name {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.logout-btn {
+  padding: 0.45rem 0.95rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.logout-btn:hover {
+  border-color: var(--ink);
+  color: var(--text-heading);
+}
+
 /* ============================================================
    Navigația dintre pagini (NavLink)
    ============================================================ */
