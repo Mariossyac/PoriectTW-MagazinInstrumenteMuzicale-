@@ -180,3 +180,15 @@ curl -s -w ' -> %{http_code}
 ' -X DELETE http://localhost:3001/instrumente/10
 ```
 Rezultat așteptat: 200, 201, 400, 200, 404, 204.
+
+### Tabel de verificare - Etapa 9
+
+| ID | Cerință | Unde (permalink) | Cum se verifică |
+| :--- | :--- | :--- | :--- |
+| **S9-R1** | `npm run dev` în `backend/` pornește API-ul pe 3001 | [backend/package.json](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/package.json), [server.js#L5-L9](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/src/server.js#L5-L9) | rulează, deschide `/health` |
+| **S9-R2** | toate cele cinci rute răspund cu codurile corecte | [routes/instrumente.js#L9-L67](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/src/routes/instrumente.js#L9-L67) | comenzile `curl` de mai sus |
+| **S9-R3** | datele invalide primesc 400 cu un mesaj clar | [validation.js#L35-L106](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/src/validation.js#L35-L106), [routes/instrumente.js#L36-L44](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/src/routes/instrumente.js#L36-L44) | POST cu nume gol |
+| **S9-R4** | aplicația React funcționează fără json-server | [frontend/package.json](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/frontend/package.json), [api.js#L11-L15](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/frontend/src/api.js#L11-L15) | oprește tot în afară de backend |
+| **S9-R5** | fără erori CORS în consola browserului | [app.js#L10-L12 (cors)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/38edffb/backend/src/app.js#L10-L12) | deschide consola |
+| **S9-R6** | secțiunea Etapa 9 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-09.md](ai-log/etapa-09.md) | citește |
+| **S9-R7** | commit-ul „Stage 9” publicat pe GitHub | [Commit Stage 9](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/38edffb) | istoricul de commit-uri |
