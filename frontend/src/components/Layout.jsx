@@ -154,7 +154,6 @@ export default function Layout() {
       {/* Toast notificare comandă plasată */}
       {comandaPlasata && (
         <aside className={styles.orderToast} role="status" aria-live="polite">
-          <div className={styles.orderToastIcon}>🎉</div>
           <div className={styles.orderToastContent}>
             <h4>Comandă înregistrată cu succes!</h4>
             <p>
@@ -202,7 +201,6 @@ export default function Layout() {
               aria-label="Vezi comenzile din această sesiune"
               title="Vezi comenzile din această sesiune de rulare"
             >
-              <span>📋</span>
               <span>Comenzi</span>
               {comenziSesiune.length > 0 && (
                 <span className={styles.ordersBadgePill}>{comenziSesiune.length}</span>
@@ -215,7 +213,6 @@ export default function Layout() {
               onClick={() => setCosDeschis(true)}
               aria-label="Deschide coșul de cumpărături"
             >
-              <span className={styles.cartBtnIcon}>🛒</span>
               <span>Coș</span>
               {totalArticoleCos > 0 && (
                 <span className={styles.cartBadgePill}>{totalArticoleCos}</span>

@@ -46,7 +46,6 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
         <div className={styles.ordersBody}>
           {comenzi.length === 0 ? (
             <div className={styles.ordersEmpty}>
-              <span className={styles.emptyOrdersIcon}>📦</span>
               <p className={styles.emptyOrdersTitle}>Nicio comandă plasată încă în această sesiune</p>
               <p className={styles.emptyOrdersSub}>
                 Toate comenzile finalizate sunt salvate pe server (ruta <code>/comenzi</code>) și listate aici.
@@ -64,7 +63,7 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
                   onClick={handleDownloadJson}
                   title="Descarcă fișierul JSON cu comenzile"
                 >
-                  📥 Exportă JSON
+                  Exportă JSON
                 </button>
               </div>
 

@@ -180,7 +180,6 @@ export default function CheckoutModal({
                   checked={metodaPlata === "card"}
                   onChange={() => setMetodaPlata("card")}
                 />
-                <span className={styles.paymentIcon}>💳</span>
                 <div className={styles.paymentInfo}>
                   <span className={styles.paymentTitle}>Plată online cu cardul</span>
                   <span className={styles.paymentDesc}>Tranzacție securizată 3D Secure</span>
@@ -195,7 +194,6 @@ export default function CheckoutModal({
                   checked={metodaPlata === "ramburs"}
                   onChange={() => setMetodaPlata("ramburs")}
                 />
-                <span className={styles.paymentIcon}>💵</span>
                 <div className={styles.paymentInfo}>
                   <span className={styles.paymentTitle}>Ramburs la livrare</span>
                   <span className={styles.paymentDesc}>Plătești curierului la primirea coletului</span>
@@ -255,7 +253,7 @@ export default function CheckoutModal({
               </div>
               <div className={styles.summaryRow}>
                 <span>Livrare curier specializat:</span>
-                <span className={styles.freeShipping}>GRATUIT 🎁</span>
+                <span className={styles.freeShipping}>GRATUIT</span>
               </div>
               <div className={styles.summaryTotalDivider}></div>
               <div className={styles.summaryTotalFinal}>
@@ -288,7 +286,7 @@ export default function CheckoutModal({
             </button>
 
             <p className={styles.securityNotice}>
-              🔒 Datele tale sunt protejate. Garanție 24 de luni inclusă pentru toate produsele.
+              Datele tale sunt protejate. Garanție 24 de luni inclusă pentru toate produsele.
             </p>
           </div>
         </form>

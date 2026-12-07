@@ -22,7 +22,6 @@ export default function CartDrawer({
         {/* Header Coș */}
         <div className={styles.cartHeader}>
           <div className={styles.cartHeaderTitle}>
-            <span className="cart-icon">🛒</span>
             <h3>Coșul meu</h3>
             <span className={styles.cartBadgeCount}>{totalArticole}</span>
           </div>
@@ -40,7 +39,6 @@ export default function CartDrawer({
         <div className={styles.cartBody}>
           {cos.length === 0 ? (
             <div className={styles.cartEmpty}>
-              <span className={styles.emptyCartIcon}>🛍️</span>
               <p className={styles.emptyTitle}>Coșul tău este gol</p>
               <p className={styles.emptySubtitle}>
                 Explorează catalogul și adaugă instrumentele muzicale dorite.
@@ -105,7 +103,7 @@ export default function CartDrawer({
                     aria-label={`Elimină ${item.nume} din coș`}
                     title="Elimină din coș"
                   >
-                    🗑️
+                    Elimină
                   </button>
                 </li>
               ))}

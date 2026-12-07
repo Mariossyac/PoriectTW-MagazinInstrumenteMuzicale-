@@ -83,12 +83,6 @@
   color: var(--muted);
 }
 
-.empty-orders-icon {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 1rem;
-}
-
 .empty-orders-title {
   font-size: 1.3rem;
   font-weight: 400;

@@ -149,10 +149,6 @@
   background: var(--accent-hover);
 }
 
-.cart-btn-icon {
-  font-size: 1rem;
-}
-
 .cart-badge-pill {
   background: var(--mustar);
   color: var(--ink);
@@ -280,10 +276,6 @@
     transform: translateY(0);
     opacity: 1;
   }
-}
-
-.order-toast-icon {
-  font-size: 2.2rem;
 }
 
 .order-toast-content h4 {

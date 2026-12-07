@@ -122,10 +122,6 @@
   box-shadow: 3px 3px 0 var(--ink);
 }
 
-.payment-icon {
-  font-size: 1.5rem;
-}
-
 .payment-info {
   display: flex;
   flex-direction: column;
