@@ -161,19 +161,40 @@
 }
 
 .instrument-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   margin-bottom: 1rem;
 }
 
-.instrument-main input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  margin-top: 4px;
-  accent-color: var(--accent);
+/* Bifa „Epuizat”: eticheta și căsuța formează o singură zonă de clic */
+.epuizat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #7a5e4a;
   cursor: pointer;
-  flex-shrink: 0;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.epuizat-toggle:hover {
+  background: #efe1c6;
+  color: #2a170e;
+}
+
+.epuizat-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #bf5317;
+  cursor: pointer;
+}
+
+.instrument-card.done .epuizat-toggle {
+  color: #b23a2b;
 }
 
 .card-info {

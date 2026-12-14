@@ -81,7 +81,7 @@ export default function InstrumentDetaliuPage() {
       <div className={styles.page}>
         <p className="info" data-testid="loading">
           <span className="loading-spinner" aria-hidden="true"></span>
-          Se încarcă instrumentul...
+          Se încarcă instrumentul…
         </p>
       </div>
     );
@@ -144,6 +144,9 @@ export default function InstrumentDetaliuPage() {
             <img
               src={instrument.imagine}
               alt={instrument.nume}
+              width="800"
+              height="800"
+              fetchPriority="high"
               className={inStoc ? styles.image : `${styles.image} ${styles.imageEpuizat}`}
             />
           ) : (

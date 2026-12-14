@@ -18,6 +18,8 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
           <img
             src={instrument.imagine}
             alt={instrument.nume}
+            width="600"
+            height="600"
             className={styles.productImg}
             loading="lazy"
           />
@@ -33,15 +35,7 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
 
       {/* Corpul cardului de produs */}
       <div className={styles.cardBody}>
-        {/* div, nu label: titlul este acum link, iar un click pe el nu trebuie să bifeze */}
         <div className={styles.instrumentMain}>
-          <input
-            type="checkbox"
-            checked={instrument.epuizat}
-            onChange={() => onToggle(instrument.id)}
-            aria-label={`Marchează ${instrument.nume} ca epuizat`}
-            data-testid="item-toggle"
-          />
           <div className={styles.cardInfo}>
             <div className={styles.tags}>
               <span className={`badge badge-${instrument.categorie}`}>
@@ -53,6 +47,18 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
                   {instrument.brand_nume}
                 </span>
               )}
+              {/* Bifa are etichetă vizibilă; eticheta nu cuprinde titlul (link), deci un clic pe
+                  titlu nu bifează. aria-label păstrează numele produsului pentru cititorul de ecran. */}
+              <label className={styles.epuizatToggle}>
+                <input
+                  type="checkbox"
+                  checked={instrument.epuizat}
+                  onChange={() => onToggle(instrument.id)}
+                  aria-label={`Marchează ${instrument.nume} ca epuizat`}
+                  data-testid="item-toggle"
+                />
+                Epuizat
+              </label>
             </div>
             <h3 className={styles.productName}>
               <Link

@@ -165,7 +165,9 @@ export default function InstrumentForm({
         </label>
         <input
           id="form-nume"
+          name="nume"
           type="text"
+          autoComplete="off"
           className="form-input"
           value={nume}
           onChange={(e) => setNume(e.target.value)}
@@ -182,6 +184,7 @@ export default function InstrumentForm({
         </label>
         <select
           id="form-categorie"
+          name="categorie"
           className="form-input"
           value={categorie}
           onChange={(e) => setCategorie(e.target.value)}
@@ -201,7 +204,9 @@ export default function InstrumentForm({
         </label>
         <input
           id="form-pret"
+          name="pret"
           type="number"
+          autoComplete="off"
           inputMode="numeric"
           className="form-input"
           value={pret}
@@ -221,6 +226,7 @@ export default function InstrumentForm({
         {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
         <select
           id="form-brand"
+          name="brand_id"
           className="form-input"
           value={brandId ?? ""}
           onChange={(e) => setBrandId(e.target.value === "" ? null : Number(e.target.value))}
@@ -241,7 +247,9 @@ export default function InstrumentForm({
         </label>
         <textarea
           id="form-descriere"
+          name="descriere"
           rows="3"
+          autoComplete="off"
           className="form-input form-textarea"
           value={descriere}
           onChange={(e) => setDescriere(e.target.value)}
@@ -258,6 +266,7 @@ export default function InstrumentForm({
         </label>
         <input
           id="form-imagine"
+          name="imagine"
           ref={fisierRef}
           type="file"
           accept={IMAGINE_TIPURI.join(",")}
@@ -272,7 +281,7 @@ export default function InstrumentForm({
         </span>
         {imagine && (
           <div className={styles.imagePreview}>
-            <img src={imagine} alt="Previzualizare poză instrument" />
+            <img src={imagine} alt="Previzualizare poză instrument" width="96" height="96" />
             <button type="button" className={styles.btnRemoveImage} onClick={golesteImagine}>
               Elimină poza
             </button>
@@ -284,6 +293,7 @@ export default function InstrumentForm({
         <label className={styles.checkbox}>
           <input
             type="checkbox"
+            name="epuizat"
             checked={epuizat}
             onChange={(e) => setEpuizat(e.target.checked)}
             data-testid="form-epuizat"
@@ -304,7 +314,7 @@ export default function InstrumentForm({
         disabled={trimite}
         data-testid="form-submit"
       >
-        {trimite ? "Se salvează..." : submitLabel}
+        {trimite ? "Se salvează…" : submitLabel}
       </button>
     </form>
   );
