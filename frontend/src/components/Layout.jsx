@@ -67,6 +67,10 @@ export default function Layout() {
     const noua = tema === "dark" ? "light" : "dark";
     setTema(noua);
     document.documentElement.dataset.theme = noua;
+    // bara browserului (pe mobil) urmează tema aleasă, nu doar pe cea a sistemului
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute("content", noua === "dark" ? "#21150f" : "#f4e9d4"));
   }
 
   // Adăugare în coș (actualizare imutabilă)
@@ -168,6 +172,10 @@ export default function Layout() {
 
   return (
     <div className={styles.appWrapper}>
+      <a href="#continut" className="skip-link">
+        Sari la conținut
+      </a>
+
       {/* Toast notificare comandă plasată */}
       {comandaPlasata && (
         <aside className={styles.orderToast} role="status" aria-live="polite">
@@ -263,12 +271,8 @@ export default function Layout() {
               </>
             )}
 
-            <button
-              type="button"
-              className={styles.themeToggle}
-              onClick={handleTema}
-              aria-pressed={tema === "dark"}
-            >
+            {/* Textul spune ce face butonul; aria-pressed ar fi dublat informația */}
+            <button type="button" className={styles.themeToggle} onClick={handleTema}>
               {tema === "dark" ? "Mod luminos" : "Mod întunecat"}
             </button>
           </div>
@@ -276,7 +280,7 @@ export default function Layout() {
       </header>
 
       {/* Pagina curentă */}
-      <main className={styles.main}>
+      <main id="continut" className={styles.main} tabIndex={-1}>
         <Outlet context={contextPagini} />
       </main>
 

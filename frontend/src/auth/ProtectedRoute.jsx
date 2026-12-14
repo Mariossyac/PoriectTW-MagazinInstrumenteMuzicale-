@@ -14,7 +14,7 @@ export default function ProtectedRoute() {
     return (
       <p className="info" data-testid="loading">
         <span className="loading-spinner" aria-hidden="true"></span>
-        Se verifică sesiunea...
+        Se verifică sesiunea…
       </p>
     );
   }

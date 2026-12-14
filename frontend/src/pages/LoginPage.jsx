@@ -84,7 +84,7 @@ export default function LoginPage() {
             disabled={trimite}
             data-testid="login-submit"
           >
-            {trimite ? "Se verifică..." : "Intră în cont"}
+            {trimite ? "Se verifică…" : "Intră în cont"}
           </button>
         </form>
 

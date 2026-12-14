@@ -258,6 +258,11 @@
   width: 100%;
 }
 
+/* main primește focus doar de la „Sari la conținut”: fără chenar pe toată pagina */
+.main:focus {
+  outline: none;
+}
+
 /* ============================================================
    Footer: dungi deasupra, fundal maro închis
    ============================================================ */
@@ -332,7 +337,7 @@
   cursor: pointer;
   padding: 0.25rem;
   border-radius: 50%;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .order-toast-close:hover {

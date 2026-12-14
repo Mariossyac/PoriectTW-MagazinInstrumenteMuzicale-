@@ -142,7 +142,7 @@ export default function InstrumentePage() {
               <h2 className={styles.sectionTitle}>Catalog Produse</h2>
               <p className={styles.sectionSubtitle}>
                 {loading
-                  ? "Se pregătesc datele din server..."
+                  ? "Se pregătesc datele din server…"
                   : `Afișăm ${instrumenteFiltrate.length} din ${total} instrumente muzicale`}
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function InstrumentePage() {
           {loading && (
             <p className="info" data-testid="loading">
               <span className="loading-spinner" aria-hidden="true"></span>
-              Se încarcă catalogul de instrumente muzicale...
+              Se încarcă catalogul de instrumente muzicale…
             </p>
           )}
 

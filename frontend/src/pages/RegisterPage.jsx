@@ -136,7 +136,7 @@ export default function RegisterPage() {
             disabled={trimite}
             data-testid="register-submit"
           >
-            {trimite ? "Se creează contul..." : "Creează contul"}
+            {trimite ? "Se creează contul…" : "Creează contul"}
           </button>
         </form>
 
