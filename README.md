@@ -358,3 +358,16 @@ services:
 ```
 
 Apoi `docker compose up -d db`, iar în `backend/` și `frontend/`: `npm run dev`. Dacă portul 8080 sau 3001 e ocupat, se schimbă `FRONTEND_PORT` / `BACKEND_PORT` în `.env`.
+
+### Tabel de verificare - Etapa 12
+
+| ID | Cerință | Unde (permalink) | Cum se verifică |
+| :--- | :--- | :--- | :--- |
+| **S12-R1** | pe o clonă curată, `compose up --build` pornește toate cele trei servicii | [docker-compose.yml](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/docker-compose.yml), [backend/Dockerfile](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/backend/Dockerfile), [frontend/Dockerfile](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/frontend/Dockerfile), [server.js#L16-L31 (reîncercări)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/backend/src/server.js#L16-L31) | clone, `cp .env.example .env`, `docker compose up --build` |
+| **S12-R2** | aplicația se deschide pe 8080, iar autentificarea funcționează | [docker-compose.yml#L35 (CORS_ORIGIN)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/docker-compose.yml#L35), [docker-compose.yml#L54 (VITE_API_URL)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/docker-compose.yml#L54) | deschide `localhost:8080`, intră cu `ana@armonico.local` |
+| **S12-R3** | reîncărcarea unei pagini de detaliu nu dă 404 | [frontend/nginx.conf#L9 (try_files)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/frontend/nginx.conf#L9) | reîncarcă `/instrumente/1` |
+| **S12-R4** | datele rămân după `compose down` + `up` | [docker-compose.yml#L19 și #L63 (db_data)](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/docker-compose.yml#L19) | adaugă un instrument, `down`, `up -d`, verifică |
+| **S12-R5** | `.env.example` în repository, `.env` nu | [.env.example](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/.env.example), [.gitignore#L3](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/.gitignore#L3) | lista de fișiere |
+| **S12-R6** | `package-lock.json` publicat pentru ambele proiecte | [backend/package-lock.json](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/backend/package-lock.json), [frontend/package-lock.json](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/c370539/frontend/package-lock.json) | lista de fișiere |
+| **S12-R7** | secțiunea Etapa 12 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-12.md](ai-log/etapa-12.md) | citește |
+| **S12-R8** | commit-ul „Stage 12” publicat pe GitHub | [Commit Stage 12](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/c370539) | istoricul de commit-uri |
