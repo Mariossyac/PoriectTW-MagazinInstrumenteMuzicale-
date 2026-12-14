@@ -10,7 +10,8 @@
 - [x] Etapa 9: Server propriu cu Express
 - [x] Etapa 10: MariaDB și CRUD complet
 - [x] Etapa 11: Autentificare cu JWT
-- [ ] Etapa 12: Docker Compose
+- [x] Etapa 12: Docker Compose
+- [ ] Etapa 13: Prezentarea finală
 
 ## Etapa 2: Logica datelor
 JavaScript simplu, fără manipulare DOM. Fișierul `script.js` conține array-ul și funcțiile care îl citesc și îl modifică. Rezultatele sunt afișate în consola browserului (F12).
@@ -320,3 +321,40 @@ curl -s -w ' -> %{http_code}
 | **S11-R7** | reîncărcarea păstrează sesiunea, *Ieșire* o închide | [AuthContext.jsx#L13-L28](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/blob/ab71728/frontend/src/auth/AuthContext.jsx#L13-L28) | reîncarcă, apoi *Ieșire* |
 | **S11-R8** | secțiunea Etapa 11 în README + jurnal AI | [README.md](README.md), [ai-log/etapa-11.md](ai-log/etapa-11.md) | citește |
 | **S11-R9** | commit-ul „Stage 11” publicat pe GitHub | [Commit Stage 11](https://github.com/Mariossyac/PoriectTW-MagazinInstrumenteMuzicale-/commit/ab71728) | istoricul de commit-uri |
+
+## Etapa 12: Containerizare (Docker Compose)
+Toată aplicația pornește cu o singură comandă: nginx servește frontendul construit, Node rulează API-ul, MariaDB păstrează datele. Nu e nevoie de Node instalat pe calculator.
+
+```bash
+cp .env.example .env      # apoi se schimbă parolele și JWT_SECRET
+docker compose up --build
+```
+
+Aplicație: http://localhost:8080 · API: http://localhost:3001 · Cont demo: `ana@armonico.local` / `parola123`
+
+- `backend/Dockerfile`: `node:22-alpine`, `npm ci --omit=dev`, rulează ca utilizatorul `node`, nu ca root.
+- `frontend/Dockerfile`: build în doi pași; Node construiește `dist/`, imaginea finală conține doar nginx și fișierele statice.
+- `frontend/nginx.conf`: `try_files ... /index.html`, deci reîncărcarea pe `/instrumente/5` nu dă 404.
+- `VITE_API_URL` este argument de build, `http://localhost:3001`: cererile le face browserul, care nu cunoaște numele `backend` din rețeaua compose.
+- Backendul pornește după ce baza raportează că e sănătoasă (`depends_on: condition: service_healthy`) și, în plus, reîncearcă legătura de 10 ori (`server.js`).
+- Baza nu mai publică portul 3306. Secretele sunt obligatorii (`${JWT_SECRET:?...}`): fără ele, compose refuză să pornească.
+
+| Comandă | Ce face |
+| :--- | :--- |
+| `docker compose up --build` | construiește imaginile și pornește tot |
+| `docker compose ps` | starea celor trei servicii |
+| `docker compose logs -f backend` | ce scrie backendul |
+| `docker compose down` | oprește tot, păstrează datele |
+| `docker compose down -v` | șterge și baza, deci `schema.sql` rulează din nou |
+
+### Dezvoltare locală (npm run dev)
+Pentru backendul pornit cu `npm run dev`, portul bazei se publică dintr-un fișier local, `docker-compose.override.yml` (în `.gitignore`, citit automat de compose):
+
+```yaml
+services:
+  db:
+    ports:
+      - "${DB_PORT:-3306}:3306"
+```
+
+Apoi `docker compose up -d db`, iar în `backend/` și `frontend/`: `npm run dev`. Dacă portul 8080 sau 3001 e ocupat, se schimbă `FRONTEND_PORT` / `BACKEND_PORT` în `.env`.

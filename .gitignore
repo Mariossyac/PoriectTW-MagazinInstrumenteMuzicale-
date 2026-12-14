@@ -5,3 +5,6 @@ dist
 
 # Note locale (conturi, parole) - nu se urcă pe GitHub
 *.local.md
+
+# Setări Docker doar pentru calculatorul local (ex. portul bazei pentru npm run dev)
+docker-compose.override.yml
