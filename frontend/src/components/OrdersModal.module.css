@@ -11,6 +11,7 @@
 }
 
 .orders-modal {
+  overscroll-behavior: contain; /* fereastra însăși se derulează (overflow-y: auto) */
   outline: none; /* focusul programatic al ferestrei, nu al unui control */
   background-color: var(--card);
   border: 2px solid var(--ink);
@@ -75,7 +76,6 @@
 }
 
 .orders-body {
-  overscroll-behavior: contain;
   padding: 1.75rem 2rem;
 }
 

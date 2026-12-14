@@ -67,7 +67,8 @@
 
 .numar {
   font-family: var(--font-display);
-  color: var(--accent); /* text mare: pragul e 3:1, trece */
+  /* ~18px fără bold nu e „text mare” în WCAG: pragul e 4,5:1, deci culoarea de text */
+  color: var(--accent-text);
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }

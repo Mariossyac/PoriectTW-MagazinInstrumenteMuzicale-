@@ -100,12 +100,21 @@ export default function CorziHero({ total, active, loading }) {
     sursa.start();
   }, []);
 
-  // Tastele 1–6, cât timp utilizatorul nu scrie într-un câmp
+  // Pe ecrane tactile, pointerdown nu contează ca gest care deblochează sunetul (pointerup da):
+  // la prima atingere contextul poate rămâne suspendat, așa că se reia și la ridicarea degetului.
+  const deblocheazaAudio = useCallback(() => {
+    const ctx = audioRef.current?.ctx;
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  }, []);
+
+  // Tastele 1–6, cât timp utilizatorul nu scrie într-un câmp și nu e deschisă o fereastră
   useEffect(() => {
     function laTasta(e) {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const tinta = e.target;
       if (tinta.closest && tinta.closest("input, textarea, select, [contenteditable]")) return;
+      // corzile stau în spatele ferestrei (coș, comenzi): nu cântă cât timp e deschisă
+      if (document.querySelector('[aria-modal="true"]')) return;
       const index = CORZI.findIndex((c) => c.tasta === e.key);
       if (index !== -1) canta(index);
     }
@@ -152,15 +161,15 @@ export default function CorziHero({ total, active, loading }) {
                   type="button"
                   className={styles.coarda}
                   onPointerDown={() => canta(i)}
+                  onPointerUp={deblocheazaAudio}
                   onPointerEnter={(e) => {
                     // trasul peste corzi cu butonul apăsat le ciupește pe rând
                     if (e.buttons === 1) canta(i);
                   }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      canta(i);
-                    }
+                  onClick={(e) => {
+                    // clic fără mouse (Enter/Spațiu, cititor de ecran, comandă vocală): detail e 0.
+                    // Clicul de mouse a cântat deja la pointerdown, deci nu se repetă.
+                    if (e.detail === 0) canta(i);
                   }}
                   aria-label={`Coarda ${coarda.nota}${i === 0 ? " grav" : i === 5 ? " acut" : ""}, tasta ${coarda.tasta}`}
                 >
