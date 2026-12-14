@@ -122,7 +122,7 @@
   padding: 0.6rem 1.25rem;
   border-radius: 999px;
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   border: 2px solid var(--ink);
   font-family: inherit;
   font-size: 0.9rem;
@@ -234,7 +234,7 @@
 .cart-item-subtotal {
   font-size: 1.05rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-display);
 }
 
@@ -285,7 +285,7 @@
 .summary-total {
   font-size: 1.7rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-display);
 }
 
@@ -294,7 +294,7 @@
   padding: 0.85rem;
   border-radius: 999px;
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   border: 2px solid var(--ink);
   font-family: var(--font-display);
   font-size: 1.1rem;

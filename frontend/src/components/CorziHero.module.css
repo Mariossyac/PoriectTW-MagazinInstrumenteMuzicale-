@@ -43,7 +43,7 @@
 
 .accent {
   display: block;
-  color: var(--accent);
+  color: var(--accent); /* text mare: pragul e 3:1, trece */
   text-shadow: 3px 3px 0 var(--ink);
 }
 
@@ -67,7 +67,7 @@
 
 .numar {
   font-family: var(--font-display);
-  color: var(--accent);
+  color: var(--accent); /* text mare: pragul e 3:1, trece */
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
@@ -171,7 +171,7 @@
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.8rem;
-  color: #f1d9ad;
+  color: #f3dfba; /* contrast ≥ 4,5:1 pe nucul deschis */
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -276,7 +276,7 @@
 
 .mut-activ {
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
 }
 
 @media (max-width: 900px) {

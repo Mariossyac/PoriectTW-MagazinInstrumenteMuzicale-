@@ -165,7 +165,7 @@
 .filter-label {
   font-size: 0.78rem;
   font-weight: 900;
-  color: var(--maro);
+  color: var(--maro-text);
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
@@ -201,7 +201,7 @@
 
 .filter-btn.active {
   background-color: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--ink);
 }

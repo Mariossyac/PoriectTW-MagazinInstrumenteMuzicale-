@@ -161,7 +161,7 @@
 
 .order-badge {
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   font-weight: 900;
   font-size: 0.88rem;
   padding: 0.2rem 0.6rem;
@@ -178,7 +178,7 @@
 .order-total-badge {
   font-size: 1.25rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-display);
 }
 
@@ -203,7 +203,7 @@
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--maro);
+  color: var(--maro-text);
   display: block;
   margin-bottom: 0.45rem;
 }

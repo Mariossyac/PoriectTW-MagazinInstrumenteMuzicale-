@@ -8,3 +8,6 @@ dist
 
 # Setări Docker doar pentru calculatorul local (ex. portul bazei pentru npm run dev)
 docker-compose.override.yml
+
+# Machete din sesiunile de brainstorming (superpowers)
+.superpowers/

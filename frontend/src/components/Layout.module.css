@@ -74,7 +74,7 @@
 }
 
 .logo .dot {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .brand-tagline {
@@ -82,7 +82,7 @@
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-weight: 800;
-  color: var(--maro);
+  color: var(--maro-text);
   padding: 0.15rem 0.6rem;
   border: 1.5px solid currentColor;
   border-radius: 999px;
@@ -142,7 +142,7 @@
 /* Coșul: butonul principal, portocaliu */
 .cart-toggle-btn {
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
 }
 
 .cart-toggle-btn:hover {
@@ -169,7 +169,7 @@
 
 .orders-badge-pill {
   background-color: var(--card);
-  color: var(--ink);
+  color: var(--text-heading); /* --ink pe --card nu se vedea în tema întunecată */
   font-size: 0.72rem;
   font-weight: 900;
   padding: 0.05rem 0.45rem;
@@ -233,12 +233,12 @@
 }
 
 .link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Pagina curentă: subliniere ondulată, ca scrisă de mână */
 .active {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline wavy var(--mustar);
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
@@ -325,7 +325,7 @@
 }
 
 .order-number {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 800;
 }
 

@@ -17,10 +17,13 @@
   --border: #dcc7a4;
   --accent: #bf5317; /* portocaliu ars */
   --accent-hover: #a3441a;
+  --accent-text: #a64814; /* portocaliul ca text mic: contrast ≥ 4,5:1 pe crem */
+  --on-accent: #fffaf0; /* textul de pe butoanele portocalii */
   --accent-soft: rgba(191, 83, 23, 0.12);
   --mustar: #e0a526;
-  --maslin: #6b7b3a;
+  --maslin: #5c6a32; /* închis puțin pentru text (contrast 4,5:1) */
   --maro: #7a3e1d;
+  --maro-text: #7a3e1d;
   --ink: #2a170e; /* contururi groase și umbre „tipărite” */
   --polaroid: #fffdf7;
   --mare: #b23a2b; /* culoare acțiune de ștergere / pericol */
@@ -50,13 +53,16 @@
     --border: #4a3426;
     --accent: #e8792f;
     --accent-hover: #f29a52;
+    --accent-text: #e8792f;
+    --on-accent: #1e120b; /* pe portocaliul deschis, textul alb n-ar avea contrast */
     --accent-soft: rgba(232, 121, 47, 0.18);
     --mustar: #e8b33c;
     --maslin: #95a656;
     --maro: #a65a2e;
+    --maro-text: #cf8052;
     --ink: #0f0805;
     --polaroid: #f3e6cc;
-    --mare: #e06a55;
+    --mare: #e68675; /* deschis pentru contrast ≥ 4,5:1 și pe fundalurile de eroare */
     --mare-soft: rgba(224, 106, 85, 0.15);
     --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.4);
     --shadow-hover: 0 14px 28px -4px rgba(0, 0, 0, 0.55);
@@ -80,13 +86,16 @@
   --border: #4a3426;
   --accent: #e8792f;
   --accent-hover: #f29a52;
+  --accent-text: #e8792f;
+  --on-accent: #1e120b; /* pe portocaliul deschis, textul alb n-ar avea contrast */
   --accent-soft: rgba(232, 121, 47, 0.18);
   --mustar: #e8b33c;
   --maslin: #95a656;
   --maro: #a65a2e;
+  --maro-text: #cf8052;
   --ink: #0f0805;
   --polaroid: #f3e6cc;
-  --mare: #e06a55;
+  --mare: #e68675; /* deschis pentru contrast ≥ 4,5:1 și pe fundalurile de eroare */
   --mare-soft: rgba(224, 106, 85, 0.15);
   --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 14px 28px -4px rgba(0, 0, 0, 0.55);
@@ -133,7 +142,7 @@ h1, h2, h3, h4 {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 :focus-visible {
@@ -162,7 +171,7 @@ label {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   font-weight: 800;
   text-decoration: none;
   box-shadow: var(--shadow-retro);
@@ -197,7 +206,7 @@ select {
 }
 
 .badge-corzi { background-color: #a8432a; }
-.badge-clape { background-color: #9c6b0e; }
+.badge-clape { background-color: #9a690e; }
 .badge-percutie { background-color: #5e6e2e; }
 .badge-suflat { background-color: #2f5d62; }
 .badge-accesorii { background-color: #6b4f7a; }
@@ -219,7 +228,7 @@ select {
 .btn-danger:hover {
   background: var(--mare);
   border-color: var(--mare);
-  color: #fffaf0;
+  color: var(--on-accent);
   box-shadow: 0 2px 8px rgba(178, 58, 43, 0.3);
 }
 

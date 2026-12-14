@@ -88,7 +88,7 @@
 .form-section-title {
   font-size: 1.2rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 1rem;
   padding-bottom: 0.4rem;
   border-bottom: 2px dashed var(--border);
@@ -254,7 +254,7 @@
 
 .total-highlight {
   font-size: 1.6rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-display);
   font-weight: 400;
 }
@@ -265,7 +265,7 @@
   padding: 0.9rem;
   border-radius: 999px;
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   font-size: 1.1rem;
   font-weight: 400;
   border: 2px solid var(--ink);

@@ -43,7 +43,7 @@
   display: block;
   font-family: var(--font-display);
   font-size: 4.5rem;
-  color: var(--accent);
+  color: var(--accent); /* text mare: pragul e 3:1, trece */
   line-height: 1;
   margin-bottom: 0.4rem;
   text-shadow: 3px 3px 0 var(--mustar), 6px 6px 0 var(--maro);
@@ -60,7 +60,7 @@
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--accent);
-  color: #fffaf0;
+  color: var(--on-accent);
   font-weight: 800;
   text-decoration: none;
   box-shadow: var(--shadow-retro);
