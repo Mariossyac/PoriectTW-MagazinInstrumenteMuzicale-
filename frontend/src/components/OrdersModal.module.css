@@ -11,6 +11,7 @@
 }
 
 .orders-modal {
+  outline: none; /* focusul programatic al ferestrei, nu al unui control */
   background-color: var(--card);
   border: 2px solid var(--ink);
   border-radius: 20px;
@@ -63,7 +64,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   width: 36px;
   height: 36px;
 }
@@ -74,6 +75,7 @@
 }
 
 .orders-body {
+  overscroll-behavior: contain;
   padding: 1.75rem 2rem;
 }
 

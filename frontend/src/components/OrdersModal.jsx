@@ -1,4 +1,5 @@
 // frontend/src/components/OrdersModal.jsx
+import useDialog from "./useDialog.js";
 import styles from "./OrdersModal.module.css";
 
 const ETICHETE_PLATA = {
@@ -13,6 +14,7 @@ function formateazaData(valoare) {
 }
 
 export default function OrdersModal({ isOpen, onClose, comenzi }) {
+  const dialogRef = useDialog(isOpen, onClose);
   if (!isOpen) return null;
 
   function handleDownloadJson() {
@@ -27,11 +29,21 @@ export default function OrdersModal({ isOpen, onClose, comenzi }) {
 
   return (
     <div className={styles.ordersBackdrop} onClick={onClose}>
-      <div className={styles.ordersModal} onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={dialogRef}
+        className={styles.ordersModal}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="comenzi-titlu"
+        tabIndex={-1}
+      >
         <div className={styles.ordersHeader}>
           <div>
             <span className={styles.ordersPill}>Contul tău</span>
-            <h2 className={styles.ordersTitle}>Comenzile tale</h2>
+            <h2 id="comenzi-titlu" className={styles.ordersTitle}>
+              Comenzile tale
+            </h2>
           </div>
           <button
             type="button"

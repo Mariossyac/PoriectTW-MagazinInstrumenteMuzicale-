@@ -1,4 +1,5 @@
 // frontend/src/components/CartDrawer.jsx
+import useDialog from "./useDialog.js";
 import styles from "./CartDrawer.module.css";
 
 export default function CartDrawer({
@@ -11,6 +12,7 @@ export default function CartDrawer({
   onGoleste,
   onDeschideCheckout
 }) {
+  const dialogRef = useDialog(isOpen, onClose);
   if (!isOpen) return null;
 
   const totalCos = cos.reduce((acc, item) => acc + item.pret * item.cantitate, 0);
@@ -18,11 +20,19 @@ export default function CartDrawer({
 
   return (
     <div className={styles.cartBackdrop} onClick={onClose}>
-      <aside className={styles.cartDrawer} onClick={(e) => e.stopPropagation()}>
+      <aside
+        ref={dialogRef}
+        className={styles.cartDrawer}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cos-titlu"
+        tabIndex={-1}
+      >
         {/* Header Coș */}
         <div className={styles.cartHeader}>
           <div className={styles.cartHeaderTitle}>
-            <h3>Coșul meu</h3>
+            <h3 id="cos-titlu">Coșul meu</h3>
             <span className={styles.cartBadgeCount}>{totalArticole}</span>
           </div>
           <button
@@ -55,6 +65,8 @@ export default function CartDrawer({
                     <img
                       src={item.imagine}
                       alt={item.nume}
+                      width="65"
+                      height="65"
                       className={styles.cartItemImg}
                     />
                   ) : (
@@ -132,7 +144,14 @@ export default function CartDrawer({
             <button
               type="button"
               className={styles.btnClearCart}
-              onClick={onGoleste}
+              onClick={() => {
+                // golirea scoate tot coșul dintr-o dată, deci se cere confirmare
+                const mesaj =
+                  totalArticole === 1
+                    ? "Golești coșul? Se scoate instrumentul din el."
+                    : `Golești coșul? Se scot toate cele ${totalArticole} instrumente.`;
+                if (window.confirm(mesaj)) onGoleste();
+              }}
             >
               Golește tot coșul
             </button>

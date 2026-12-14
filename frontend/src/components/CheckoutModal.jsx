@@ -1,4 +1,5 @@
 // frontend/src/components/CheckoutModal.jsx
+import useDialog from "./useDialog.js";
 import styles from "./CheckoutModal.module.css";
 import { useState } from "react";
 
@@ -18,6 +19,7 @@ export default function CheckoutModal({
 
   const [erori, setErori] = useState({});
   const [procesare, setProcesare] = useState(false);
+  const dialogRef = useDialog(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -46,6 +48,9 @@ export default function CheckoutModal({
     const gasite = valideazaFormular();
     if (Object.keys(gasite).length > 0) {
       setErori(gasite);
+      // focusul merge pe primul câmp greșit, în ordinea din formular
+      const primul = ["nume", "telefon", "oras", "adresa"].find((camp) => gasite[camp]);
+      document.getElementById(primul)?.focus();
       return;
     }
 
@@ -72,12 +77,22 @@ export default function CheckoutModal({
 
   return (
     <div className={styles.checkoutBackdrop} onClick={onClose}>
-      <div className={styles.checkoutModal} onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={dialogRef}
+        className={styles.checkoutModal}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="checkout-titlu"
+        tabIndex={-1}
+      >
         {/* Header Modal */}
         <div className={styles.checkoutHeader}>
           <div>
             <span className={styles.checkoutPill}>Finalizare comandă</span>
-            <h2 className={styles.checkoutTitle}>Detalii Livrare & Plată</h2>
+            <h2 id="checkout-titlu" className={styles.checkoutTitle}>
+              Detalii Livrare & Plată
+            </h2>
           </div>
           <button
             type="button"
@@ -100,13 +115,21 @@ export default function CheckoutModal({
               </label>
               <input
                 id="nume"
+                name="nume"
                 type="text"
+                autoComplete="name"
+                aria-invalid={Boolean(erori.nume)}
+                aria-describedby={erori.nume ? "nume-eroare" : undefined}
                 className={`form-input ${erori.nume ? "input-error" : ""}`}
                 placeholder="ex: Andrei Popescu"
                 value={nume}
                 onChange={(e) => setNume(e.target.value)}
               />
-              {erori.nume && <span className="error-hint">{erori.nume}</span>}
+              {erori.nume && (
+                <span id="nume-eroare" className="error-hint">
+                  {erori.nume}
+                </span>
+              )}
             </div>
 
             <div className="form-row">
@@ -116,13 +139,21 @@ export default function CheckoutModal({
                 </label>
                 <input
                   id="telefon"
+                  name="telefon"
                   type="tel"
+                  autoComplete="tel"
+                  aria-invalid={Boolean(erori.telefon)}
+                  aria-describedby={erori.telefon ? "telefon-eroare" : undefined}
                   className={`form-input ${erori.telefon ? "input-error" : ""}`}
                   placeholder="07xxxxxxxx"
                   value={telefon}
                   onChange={(e) => setTelefon(e.target.value)}
                 />
-                {erori.telefon && <span className="error-hint">{erori.telefon}</span>}
+                {erori.telefon && (
+                  <span id="telefon-eroare" className="error-hint">
+                    {erori.telefon}
+                  </span>
+                )}
               </div>
 
               <div className="form-group">
@@ -131,7 +162,10 @@ export default function CheckoutModal({
                 </label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   className="form-input"
                   placeholder="nume@exemplu.ro"
                   value={email}
@@ -146,13 +180,21 @@ export default function CheckoutModal({
               </label>
               <input
                 id="oras"
+                name="oras"
                 type="text"
+                autoComplete="address-level2"
+                aria-invalid={Boolean(erori.oras)}
+                aria-describedby={erori.oras ? "oras-eroare" : undefined}
                 className={`form-input ${erori.oras ? "input-error" : ""}`}
                 placeholder="ex: București, Sector 1"
                 value={oras}
                 onChange={(e) => setOras(e.target.value)}
               />
-              {erori.oras && <span className="error-hint">{erori.oras}</span>}
+              {erori.oras && (
+                <span id="oras-eroare" className="error-hint">
+                  {erori.oras}
+                </span>
+              )}
             </div>
 
             <div className="form-group">
@@ -161,13 +203,21 @@ export default function CheckoutModal({
               </label>
               <textarea
                 id="adresa"
+                name="adresa"
                 rows="2"
+                autoComplete="street-address"
+                aria-invalid={Boolean(erori.adresa)}
+                aria-describedby={erori.adresa ? "adresa-eroare" : undefined}
                 className={`form-input form-textarea ${erori.adresa ? "input-error" : ""}`}
                 placeholder="Strada, Numărul, Bloc, Scara, Apartament"
                 value={adresa}
                 onChange={(e) => setAdresa(e.target.value)}
               ></textarea>
-              {erori.adresa && <span className="error-hint">{erori.adresa}</span>}
+              {erori.adresa && (
+                <span id="adresa-eroare" className="error-hint">
+                  {erori.adresa}
+                </span>
+              )}
             </div>
 
             <h3 className={styles.formSectionTitle}>2. Metodă de Plată</h3>
@@ -207,7 +257,9 @@ export default function CheckoutModal({
               </label>
               <input
                 id="observatii"
+                name="observatii"
                 type="text"
+                autoComplete="off"
                 className="form-input"
                 placeholder="ex: Sunați la interfon 14, interval 12:00 - 16:00"
                 value={observatii}
@@ -227,7 +279,13 @@ export default function CheckoutModal({
               {cos.map((item) => (
                 <li key={item.id} className={styles.summaryItemRow}>
                   {item.imagine ? (
-                    <img src={item.imagine} alt={item.nume} className={styles.summaryItemThumb} />
+                    <img
+                      src={item.imagine}
+                      alt={item.nume}
+                      width="44"
+                      height="44"
+                      className={styles.summaryItemThumb}
+                    />
                   ) : (
                     <span className={styles.summaryItemPlaceholder} aria-hidden="true">
                       🎵
@@ -253,7 +311,7 @@ export default function CheckoutModal({
               </div>
               <div className={styles.summaryRow}>
                 <span>Livrare curier specializat:</span>
-                <span className={styles.freeShipping}>GRATUIT</span>
+                <span className={styles.freeShipping}>Gratuit</span>
               </div>
               <div className={styles.summaryTotalDivider}></div>
               <div className={styles.summaryTotalFinal}>
@@ -278,7 +336,7 @@ export default function CheckoutModal({
               {procesare ? (
                 <>
                   <span className="loading-spinner" aria-hidden="true"></span>
-                  Se procesează comanda...
+                  Se procesează comanda…
                 </>
               ) : (
                 `Confirmă comanda • ${totalCos.toLocaleString("ro-RO")} RON`
