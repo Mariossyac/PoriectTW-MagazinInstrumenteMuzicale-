@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import InstrumentList from "../components/InstrumentList.jsx";
 import InstrumentForm from "../components/InstrumentForm.jsx";
+import CorziHero from "../components/CorziHero.jsx";
 import {
   createInstrument,
   deleteInstrument,
@@ -104,24 +105,8 @@ export default function InstrumentePage() {
 
   return (
     <>
-      {/* Hero Banner Magazin */}
-      <section className={styles.heroBanner}>
-        <div className={styles.heroContent}>
-          <span className={styles.heroPill}>Colecția Nouă 2026</span>
-          <h2>
-            Sunetul <span className={styles.heroAccent}>prinde viață</span>
-          </h2>
-          <p>
-            Explorează instrumente muzicale profesionale atent selectate. Adaugă-le în coș și
-            verifică disponibilitatea în timp real.
-          </p>
-          <p className={styles.headerStats}>
-            Avem <span className={styles.statHighlight}>{loading ? "..." : total}</span>{" "}
-            instrumente, dintre care{" "}
-            <span className={styles.statHighlight}>{loading ? "..." : active}</span> în stoc
-          </p>
-        </div>
-      </section>
+      {/* Hero: corzile care se pot ciupi (înlocuiesc apusul de soare) */}
+      <CorziHero total={total} active={active} loading={loading} />
 
       {/* Formularul pliabil deasupra, catalogul pe toată lățimea */}
       <div className={styles.mainContainer}>
