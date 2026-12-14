@@ -65,10 +65,18 @@ export default function CorziHero({ total, active, loading }) {
   // de câte ori a fost ciupită fiecare coardă: schimbarea cheii repornește animația
   const [ciupituri, setCiupituri] = useState(() => CORZI.map(() => 0));
   const audioRef = useRef(null); // { ctx, master, bufere }
+  const sursaRef = useRef(new Set()); // notele care încă sună
+  // ciupirea începută de un deget, care se confirmă abia la ridicare (o derulare o anulează)
+  const atingereRef = useRef(null);
   const mutRef = useRef(mut);
 
   useEffect(() => {
     mutRef.current = mut;
+    // Mut oprește și notele care încă sună, nu doar pe cele următoare
+    if (mut) {
+      sursaRef.current.forEach((sursa) => sursa.stop());
+      sursaRef.current.clear();
+    }
     try {
       localStorage.setItem(CHEIE_MUT, mut ? "1" : "0");
     } catch {
@@ -97,6 +105,8 @@ export default function CorziHero({ total, active, loading }) {
     const sursa = ctx.createBufferSource();
     sursa.buffer = bufere[index];
     sursa.connect(master);
+    sursaRef.current.add(sursa);
+    sursa.onended = () => sursaRef.current.delete(sursa);
     sursa.start();
   }, []);
 
@@ -160,8 +170,20 @@ export default function CorziHero({ total, active, loading }) {
                 <button
                   type="button"
                   className={styles.coarda}
-                  onPointerDown={() => canta(i)}
-                  onPointerUp={deblocheazaAudio}
+                  onPointerDown={(e) => {
+                    // mouse și creion: sună imediat. Deget: se așteaptă ridicarea, ca derularea
+                    // paginii care începe pe placă să nu ciupească o coardă.
+                    if (e.pointerType === "touch") atingereRef.current = i;
+                    else canta(i);
+                  }}
+                  onPointerUp={(e) => {
+                    if (e.pointerType === "touch" && atingereRef.current === i) canta(i);
+                    atingereRef.current = null;
+                    deblocheazaAudio();
+                  }}
+                  onPointerCancel={() => {
+                    atingereRef.current = null;
+                  }}
                   onPointerEnter={(e) => {
                     // trasul peste corzi cu butonul apăsat le ciupește pe rând
                     if (e.buttons === 1) canta(i);

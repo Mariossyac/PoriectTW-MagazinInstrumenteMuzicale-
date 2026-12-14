@@ -48,13 +48,14 @@ export default function InstrumentCard({ instrument, onToggle, onDelete, onAddTo
                 </span>
               )}
               {/* Bifa are etichetă vizibilă; eticheta nu cuprinde titlul (link), deci un clic pe
-                  titlu nu bifează. aria-label păstrează numele produsului pentru cititorul de ecran. */}
+                  titlu nu bifează. aria-label începe cu textul vizibil („Epuizat”), pentru comenzile
+                  vocale, și adaugă numele produsului pentru cititorul de ecran. */}
               <label className={styles.epuizatToggle}>
                 <input
                   type="checkbox"
                   checked={instrument.epuizat}
                   onChange={() => onToggle(instrument.id)}
-                  aria-label={`Marchează ${instrument.nume} ca epuizat`}
+                  aria-label={`Epuizat: ${instrument.nume}`}
                   data-testid="item-toggle"
                 />
                 Epuizat

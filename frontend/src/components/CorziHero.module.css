@@ -83,6 +83,9 @@
 }
 
 .placa {
+  /* trasul mouse-ului peste corzi nu selectează notele și cifrele */
+  user-select: none;
+  -webkit-user-select: none;
   --nuc-1: #7c4220;
   --nuc-2: #95532a;
   --nuc-3: #874a24;
